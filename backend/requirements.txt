@@ -1,0 +1,6 @@
+fastapi>=0.116,<1
+httpx2>=2,<3
+pypdf>=5.8,<7
+pytest>=8.4,<10
+python-multipart>=0.0.20,<1
+uvicorn[standard]>=0.35,<1

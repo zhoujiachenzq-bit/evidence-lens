@@ -193,6 +193,24 @@ export default function EvidenceLensApp() {
         />
       </section>
 
+      <section className="release-note" aria-label="EvidenceLens v0.2 工程进展">
+        <div className="release-label">
+          <span>V0.2</span>
+          PYTHON SERVICE
+        </div>
+        <div className="release-copy">
+          <strong>FastAPI + SQLite 后端已经完成</strong>
+          <p>
+            支持 TXT、Markdown 和文本型 PDF 解析、持久化文档库、查询接口与
+            OpenAPI 文档，11 项 Python 测试全部通过。
+          </p>
+        </div>
+        <div className="release-boundary">
+          <span>线上边界</span>
+          当前页面仍使用浏览器内的确定性检索核心，不上传或保存你的材料。
+        </div>
+      </section>
+
       <section className="workspace">
         <aside className="source-panel">
           <div className="section-heading">
@@ -333,7 +351,7 @@ export default function EvidenceLensApp() {
       </section>
 
       <footer>
-        <span>EvidenceLens v0.1</span>
+        <span>EvidenceLens v0.2</span>
         <p>透明检索 · 明确拒答 · 可重复评测</p>
         <span>Built by Jiachen Zhou</span>
       </footer>

@@ -236,6 +236,61 @@ button {
   letter-spacing: 0;
 }
 
+.release-note {
+  width: min(1440px, calc(100% - 48px));
+  margin: 0 auto 22px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(160px, 0.2fr) minmax(0, 0.5fr) minmax(240px, 0.3fr);
+  gap: 22px;
+  align-items: center;
+  border: 1px solid rgba(101, 87, 255, 0.24);
+  border-radius: 18px;
+  background:
+    linear-gradient(105deg, rgba(101, 87, 255, 0.1), transparent 42%),
+    rgba(255, 255, 255, 0.72);
+}
+
+.release-label {
+  color: var(--violet-dark);
+  font: 700 10px/1.4 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+}
+
+.release-label span {
+  margin-right: 9px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--violet);
+  color: white;
+  letter-spacing: 0;
+}
+
+.release-copy strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.release-copy p,
+.release-boundary {
+  margin: 0;
+  color: #5b6376;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.release-boundary {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.release-boundary span {
+  display: block;
+  color: var(--ink);
+  font-weight: 800;
+}
+
 .workspace {
   width: min(1440px, calc(100% - 48px));
   margin: 0 auto;
@@ -670,6 +725,17 @@ footer p {
     padding-top: 54px;
   }
 
+  .release-note {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .release-boundary {
+    grid-column: 1 / -1;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
   .pipeline-card {
     max-width: 620px;
   }
@@ -687,6 +753,7 @@ footer p {
   .topbar,
   .hero,
   .metric-strip,
+  .release-note,
   .workspace,
   footer {
     width: min(100% - 28px, 1440px);
@@ -723,6 +790,15 @@ footer p {
 
   .metric:nth-child(-n + 2) {
     border-bottom: 1px solid var(--line);
+  }
+
+  .release-note {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .release-boundary {
+    grid-column: auto;
   }
 
   .source-panel,

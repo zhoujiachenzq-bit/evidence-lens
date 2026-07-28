@@ -11,7 +11,9 @@ parsing, RAG, retrieval evaluation, APIs, testing, Docker, and deployment.
 EvidenceLens is designed as a four-week learning project that makes those skills
 observable instead of presenting course knowledge as production experience.
 
-## Current vertical slice
+## Current vertical slices
+
+### Browser demo (v0.1)
 
 - Local-first Chinese and English tokenization
 - Paragraph and sentence-aware chunking
@@ -23,8 +25,23 @@ observable instead of presenting course knowledge as production experience.
 - Interactive browser demo with paste-your-own-text support
 - Unit tests for tokenization, chunking, ranking, citations, and refusal
 
-No document is uploaded in v0.1. The browser demo runs locally and keeps pasted
-text in memory only.
+No document is uploaded by the hosted browser demo. It keeps pasted text in
+memory only.
+
+### Python service (v0.2)
+
+- FastAPI and Pydantic request/response contracts
+- SQLite persistence for document metadata and chunks
+- TXT, Markdown, and text-based PDF parsing
+- Document listing, deletion, upload, and query endpoints
+- Duplicate-content idempotency through SHA-256
+- A 5 MB upload limit and narrow file-type allowlist
+- Generated OpenAPI documentation
+- Unit and API integration tests with temporary databases
+
+The Python service is currently a local development service. It persists only
+extracted text; uploaded file bytes are not retained. The hosted demo does not
+send data to this service.
 
 ## Baseline result
 
@@ -32,7 +49,8 @@ The current five-case synthetic evaluation set scores:
 
 - Recall@3: `1.000`
 - MRR: `0.900`
-- Core tests: `6/6` passing
+- TypeScript/browser tests: `8/8` passing
+- Python/backend tests: `11/11` passing
 
 This is a development baseline, not a claim of production quality. The dataset
 is deliberately small and will be expanded with ambiguous, adversarial, and
@@ -52,6 +70,16 @@ node --test tests/rag.test.ts
 node scripts/evaluate.ts
 ```
 
+Run the Python service:
+
+```powershell
+python -m venv backend/.venv
+backend/.venv/Scripts/python -m pip install -r backend/requirements.txt
+backend/.venv/Scripts/python -m uvicorn app.main:app --app-dir backend --reload
+```
+
+Its OpenAPI interface is available at `http://127.0.0.1:8000/docs`.
+
 ## Four-week roadmap
 
 ### Week 1: reliable retrieval core
@@ -62,10 +90,10 @@ node scripts/evaluate.ts
 
 ### Week 2: Python service
 
-- Add a FastAPI backend with Pydantic contracts
-- Parse PDF, Markdown, and text
-- Store document and chunk metadata in SQLite
-- Add API and integration tests
+- Completed: FastAPI backend with Pydantic contracts
+- Completed: TXT, Markdown, and text-based PDF parsing
+- Completed: SQLite document and chunk persistence
+- Completed: API and integration tests
 
 ### Week 3: semantic RAG and verifier
 
@@ -83,11 +111,13 @@ node scripts/evaluate.ts
 
 ## Known limitations
 
-- V0.1 uses lexical retrieval rather than semantic embeddings.
+- V0.2 still uses lexical retrieval rather than semantic embeddings.
 - Chinese tokenization uses characters and bigrams, not a production segmenter.
 - The answer builder is extractive and deterministic; it is not yet connected to
   an LLM.
-- There is no persistence, authentication, PDF parser, or multi-user isolation.
+- PDF support extracts embedded text only; scanned documents require future OCR.
+- SQLite is local and single-instance. The hosted demo is not connected to it.
+- There is no authentication, authorization, or multi-user isolation.
 - Confidence is a transparent retrieval heuristic, not a calibrated probability.
 
 These limitations are intentional and documented. Each roadmap step should add a

@@ -40,3 +40,10 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# Python backend
+/backend/.venv/
+/backend/data/
+**/__pycache__/
+.pytest_cache/
+.coverage
