@@ -1,0 +1,46 @@
+{
+  "documents": [
+    {
+      "id": "rag",
+      "title": "RAG engineering",
+      "text": "RAG 系统需要文档解析、文本切分、检索和效果评测。答案中的引用应指向实际检索片段。低相关度时系统应该拒答。"
+    },
+    {
+      "id": "backend",
+      "title": "Python backend",
+      "text": "FastAPI 可以把 Python 功能发布为 HTTP API。Pydantic 用于校验请求和响应结构，自动化测试用于验证接口行为。"
+    },
+    {
+      "id": "delivery",
+      "title": "Engineering delivery",
+      "text": "Docker、持续集成、结构化日志和部署文档能让学生项目更接近真实工程交付。已知限制和失败样例也应该写进项目文档。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "rag-pipeline",
+      "question": "RAG 项目需要哪些核心步骤？",
+      "expectedDocumentIds": ["rag"]
+    },
+    {
+      "id": "citation",
+      "question": "答案引用应该满足什么条件？",
+      "expectedDocumentIds": ["rag"]
+    },
+    {
+      "id": "api-contract",
+      "question": "如何校验 FastAPI 的请求和响应结构？",
+      "expectedDocumentIds": ["backend"]
+    },
+    {
+      "id": "testing",
+      "question": "什么可以验证后端接口行为？",
+      "expectedDocumentIds": ["backend"]
+    },
+    {
+      "id": "delivery",
+      "question": "哪些能力让学生项目更接近工程交付？",
+      "expectedDocumentIds": ["delivery"]
+    }
+  ]
+}
