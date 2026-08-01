@@ -4,6 +4,19 @@ EvidenceLens is an evidence-first RAG portfolio project. It retrieves traceable
 document chunks, builds an extractive answer with inline citations, and verifies
 that every citation points to retrieved evidence.
 
+![EvidenceLens social preview](public/og.png)
+
+## Version history
+
+| Release | Focus | Main evidence |
+| --- | --- | --- |
+| `v0.1.0` | Deterministic browser RAG baseline | Chunking, BM25 retrieval, citations, refusal, Recall@K/MRR |
+| `v0.2.0` | Python service and persistence | FastAPI, Pydantic, SQLite, TXT/Markdown/PDF parsing, API tests |
+
+The hosted browser preview is currently owner-only. The complete source,
+tests, local run instructions, and version history are public in this
+repository.
+
 ## Why this project
 
 Current AI application roles repeatedly ask for Python engineering, document
