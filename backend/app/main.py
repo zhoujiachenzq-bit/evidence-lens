@@ -15,6 +15,12 @@ from .models import (
     TextDocumentRequest,
 )
 from .parsers import MAX_UPLOAD_BYTES, DocumentParseError, parse_document
+from .providers import (
+    CitedAnswerProvider,
+    EmbeddingProvider,
+    answer_provider_from_environment,
+    embedding_provider_from_environment,
+)
 from .repository import DocumentRepository
 from .retrieval import answer_question
 
@@ -28,23 +34,34 @@ def get_repository(request: Request) -> DocumentRepository:
     return request.app.state.repository
 
 
-def create_app(database_path: str | Path | None = None) -> FastAPI:
+def create_app(
+    database_path: str | Path | None = None,
+    *,
+    embedding_provider: EmbeddingProvider | None = None,
+    answer_provider: CitedAnswerProvider | None = None,
+) -> FastAPI:
     resolved_database_path = Path(
         database_path
         or os.getenv("EVIDENCE_LENS_DB", str(DEFAULT_DATABASE_PATH))
     )
     repository = DocumentRepository(resolved_database_path)
     repository.initialize()
+    configured_embedding_provider = (
+        embedding_provider or embedding_provider_from_environment()
+    )
+    configured_answer_provider = answer_provider or answer_provider_from_environment()
 
     application = FastAPI(
         title="EvidenceLens API",
         description=(
-            "A local-first document retrieval API with traceable evidence, "
-            "safe refusal, and SQLite persistence."
+            "An evidence-first hybrid retrieval API with traceable citations, "
+            "safe refusal, answer verification, and SQLite persistence."
         ),
-        version="0.2.0",
+        version="0.3.0",
     )
     application.state.repository = repository
+    application.state.embedding_provider = configured_embedding_provider
+    application.state.answer_provider = configured_answer_provider
     application.add_middleware(
         CORSMiddleware,
         allow_origins=[
@@ -55,6 +72,7 @@ def create_app(database_path: str | Path | None = None) -> FastAPI:
             "http://localhost:8787",
             "http://127.0.0.1:8787",
         ],
+        allow_origin_regex=r"^http://(localhost|127\.0\.0\.1):\d+$",
         allow_credentials=False,
         allow_methods=["GET", "POST", "DELETE"],
         allow_headers=["Content-Type"],
@@ -68,9 +86,16 @@ def create_app(database_path: str | Path | None = None) -> FastAPI:
         return HealthResponse(
             status="ok",
             service="evidence-lens-api",
-            version="0.2.0",
+            version="0.3.0",
             documents=documents,
             chunks=chunks,
+            embedding_provider=configured_embedding_provider.name,
+            answer_provider=(
+                configured_answer_provider.name
+                if configured_answer_provider is not None
+                else None
+            ),
+            retrieval_modes=["lexical", "vector", "hybrid"],
         )
 
     @application.get("/v1/documents", response_model=list[DocumentResponse])
@@ -144,9 +169,13 @@ def create_app(database_path: str | Path | None = None) -> FastAPI:
         repo: DocumentRepository = Depends(get_repository),
     ) -> QueryResponse:
         return answer_question(
-            repo.list_chunks(),
+            repo.list_chunks(payload.document_ids),
             payload.question,
             payload.top_k,
+            retrieval_mode=payload.retrieval_mode,
+            embedding_provider=configured_embedding_provider,
+            answer_mode=payload.answer_mode,
+            answer_provider=configured_answer_provider,
         )
 
     return application

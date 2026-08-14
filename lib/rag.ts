@@ -5,6 +5,8 @@ export type SourceDocument = {
   text: string;
 };
 
+export type RetrievalMode = "lexical" | "vector" | "hybrid";
+
 export type Chunk = {
   id: string;
   documentId: string;
@@ -12,6 +14,7 @@ export type Chunk = {
   text: string;
   tokens: string[];
   termFrequency: Map<string, number>;
+  vector: number[];
 };
 
 export type RagIndex = {
@@ -26,6 +29,8 @@ export type Citation = {
   title: string;
   text: string;
   score: number;
+  lexicalScore: number;
+  vectorScore: number;
 };
 
 export type VerificationCheck = {
@@ -47,10 +52,23 @@ export type AnswerResult = {
     topScore: number;
     confidence: "高" | "中" | "低" | "—";
     elapsedMs: number;
+    retrievalMode: RetrievalMode;
+    citationCoverage: number;
   };
 };
 
-type ScoredChunk = Chunk & { score: number };
+type ScoredChunk = Chunk & {
+  score: number;
+  lexicalScore: number;
+  vectorScore: number;
+};
+
+const VECTOR_DIMENSIONS = 256;
+const MIN_EVIDENCE_SCORE: Record<RetrievalMode, number> = {
+  lexical: 0.65,
+  vector: 0.12,
+  hybrid: 0.22,
+};
 
 function tokenWeight(token: string): number {
   if (/^[a-z0-9]+$/i.test(token)) return 1;
@@ -111,6 +129,37 @@ export function tokenize(input: string): string[] {
   );
 }
 
+function stableHash(value: string): number {
+  let hash = 2166136261;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+export function hashingVector(
+  text: string,
+  dimensions = VECTOR_DIMENSIONS,
+): number[] {
+  const vector = Array.from({ length: dimensions }, () => 0);
+  for (const token of tokenize(text)) {
+    const hash = stableHash(token);
+    const bucket = hash % dimensions;
+    const sign = (hash & 0x80000000) === 0 ? 1 : -1;
+    vector[bucket] += sign * tokenWeight(token);
+  }
+  const magnitude = Math.sqrt(
+    vector.reduce((sum, value) => sum + value * value, 0),
+  );
+  return magnitude === 0 ? vector : vector.map((value) => value / magnitude);
+}
+
+function cosineSimilarity(left: number[], right: number[]): number {
+  if (left.length !== right.length || left.length === 0) return 0;
+  return left.reduce((sum, value, index) => sum + value * right[index], 0);
+}
+
 export function chunkDocument(
   document: SourceDocument,
   maxLength = 360,
@@ -156,6 +205,7 @@ export function chunkDocument(
       text,
       tokens,
       termFrequency,
+      vector: hashingVector(text),
     };
   });
 }
@@ -179,40 +229,77 @@ export function buildIndex(documents: SourceDocument[]): RagIndex {
   return { chunks, documentFrequency, averageChunkLength };
 }
 
+function lexicalScore(
+  index: RagIndex,
+  chunk: Chunk,
+  queryTokens: string[],
+): number {
+  const k1 = 1.5;
+  const b = 0.75;
+  let score = 0;
+
+  for (const token of queryTokens) {
+    const frequency = chunk.termFrequency.get(token) ?? 0;
+    if (frequency === 0) continue;
+    const docsWithTerm = index.documentFrequency.get(token) ?? 0;
+    const idf = Math.log(
+      1 + (index.chunks.length - docsWithTerm + 0.5) / (docsWithTerm + 0.5),
+    );
+    const lengthRatio =
+      index.averageChunkLength === 0
+        ? 1
+        : chunk.tokens.length / index.averageChunkLength;
+    score +=
+      tokenWeight(token) *
+      idf *
+      ((frequency * (k1 + 1)) /
+        (frequency + k1 * (1 - b + b * lengthRatio)));
+  }
+  return score;
+}
+
 export function retrieve(
   index: RagIndex,
   query: string,
   limit = 3,
+  mode: RetrievalMode = "lexical",
 ): ScoredChunk[] {
   const queryTokens = [...new Set(tokenize(query))];
   if (queryTokens.length === 0 || index.chunks.length === 0) return [];
 
-  const k1 = 1.5;
-  const b = 0.75;
-  const scored = index.chunks.map((chunk) => {
-    let score = 0;
-    for (const token of queryTokens) {
-      const frequency = chunk.termFrequency.get(token) ?? 0;
-      if (frequency === 0) continue;
-      const docsWithTerm = index.documentFrequency.get(token) ?? 0;
-      const idf = Math.log(
-        1 + (index.chunks.length - docsWithTerm + 0.5) / (docsWithTerm + 0.5),
-      );
-      const lengthRatio =
-        index.averageChunkLength === 0
-          ? 1
-          : chunk.tokens.length / index.averageChunkLength;
-      score +=
-        tokenWeight(token) *
-        idf *
-        ((frequency * (k1 + 1)) /
-          (frequency + k1 * (1 - b + b * lengthRatio)));
-    }
-    return { ...chunk, score };
-  });
+  const queryVector = hashingVector(query);
+  const raw = index.chunks.map((chunk) => ({
+    chunk,
+    lexicalScore: lexicalScore(index, chunk, queryTokens),
+    vectorScore: Math.max(cosineSimilarity(queryVector, chunk.vector), 0),
+  }));
+  const maximumLexical = Math.max(
+    0,
+    ...raw.map((item) => item.lexicalScore),
+  );
 
-  return scored
-    .filter((chunk) => chunk.score > 0)
+  return raw
+    .map(({ chunk, lexicalScore: lexical, vectorScore }) => {
+      const normalizedLexical =
+        maximumLexical === 0 ? 0 : lexical / maximumLexical;
+      const score =
+        mode === "lexical"
+          ? lexical
+          : mode === "vector"
+            ? vectorScore
+            : 0.6 * normalizedLexical + 0.4 * vectorScore;
+      return {
+        ...chunk,
+        score,
+        lexicalScore: lexical,
+        vectorScore,
+      };
+    })
+    .filter((chunk) => {
+      if (mode === "lexical") return chunk.lexicalScore > 0;
+      if (mode === "vector") return chunk.vectorScore >= 0.03;
+      return chunk.lexicalScore > 0 || chunk.vectorScore >= 0.08;
+    })
     .sort((left, right) => right.score - left.score)
     .slice(0, limit);
 }
@@ -232,7 +319,7 @@ function pickEvidenceSentences(
   query: string,
 ): Array<{ sentence: string; citation: number; relevance: number }> {
   const queryTokens = new Set(tokenize(query));
-  const candidates = chunks.flatMap((chunk, chunkIndex) => {
+  let candidates = chunks.flatMap((chunk, chunkIndex) => {
     const sentences =
       chunk.text.match(/[^。！？.!?]+[。！？.!?]?/g)?.map((item) => item.trim()) ??
       [chunk.text];
@@ -242,93 +329,178 @@ function pickEvidenceSentences(
         sentence,
         citation: chunkIndex + 1,
         relevance: sentenceScore(sentence, queryTokens),
-      }));
+      }))
+      .filter((candidate) => candidate.relevance > 0);
   });
+
+  if (candidates.length === 0) {
+    candidates = chunks.slice(0, 2).flatMap((chunk, chunkIndex) => {
+      const sentence = chunk.text
+        .match(/[^。！？.!?]+[。！？.!?]?/g)
+        ?.map((item) => item.trim())
+        .find((item) => item.length >= 12);
+      return sentence
+        ? [{ sentence, citation: chunkIndex + 1, relevance: chunk.score }]
+        : [];
+    });
+  }
 
   return candidates
     .sort((left, right) => right.relevance - left.relevance)
     .filter(
       (candidate, index, all) =>
-        candidate.relevance > 0 &&
         all.findIndex((item) => item.sentence === candidate.sentence) === index,
     )
     .slice(0, 3);
 }
 
-function confidenceFor(score: number, retrieved: number): "高" | "中" | "低" {
-  if (retrieved >= 2 && score >= 4) return "高";
-  if (retrieved >= 1 && score >= 1.5) return "中";
+function confidenceFor(
+  score: number,
+  retrieved: number,
+  mode: RetrievalMode,
+): "高" | "中" | "低" {
+  const threshold = MIN_EVIDENCE_SCORE[mode];
+  if (retrieved >= 2 && score >= threshold * 2) return "高";
+  if (retrieved >= 1 && score >= threshold) return "中";
   return "低";
+}
+
+function answerClaims(answer: string): string[] {
+  return (
+    answer.replace(/\n/g, " ").match(/.+?(?:[。！？!?](?:【\d+】)*|$)/g) ?? []
+  )
+    .map((segment) => segment.trim())
+    .filter(
+      (segment) => segment.replace(/【\d+】/g, "").trim().length >= 6,
+    );
+}
+
+export function verifyAnswer(
+  answer: string,
+  citations: Citation[],
+  evidenceAvailable: boolean,
+): {
+  verification: AnswerResult["verification"];
+  citationCoverage: number;
+} {
+  const citedNumbers = [...answer.matchAll(/【(\d+)】/g)].map((match) =>
+    Number(match[1]),
+  );
+  const validNumbers =
+    citedNumbers.length > 0 &&
+    citedNumbers.every(
+      (number) => number >= 1 && number <= citations.length,
+    );
+
+  if (!evidenceAvailable) {
+    const refused =
+      /证据不足|选择拒答|没有找到足够相关/.test(answer) &&
+      citedNumbers.length === 0;
+    return {
+      verification: {
+        status: refused ? "pass" : "warning",
+        label: refused ? "验证通过" : "需要复核",
+        checks: [
+          { label: "低相关度时明确拒答", passed: refused },
+          { label: "未伪造引用", passed: citedNumbers.length === 0 },
+          { label: "原文片段可回查", passed: true },
+        ],
+      },
+      citationCoverage: refused ? 1 : 0,
+    };
+  }
+
+  const claims = answerClaims(answer);
+  const citedClaims = claims.filter((claim) => /【\d+】/.test(claim));
+  const citationCoverage =
+    claims.length === 0 ? 0 : citedClaims.length / claims.length;
+  const claimsSupported = citedClaims.every((claim) => {
+    const claimTokens = new Set(tokenize(claim.replace(/【\d+】/g, "")));
+    const numbers = [...claim.matchAll(/【(\d+)】/g)].map((match) =>
+      Number(match[1]),
+    );
+    const evidenceTokens = new Set(
+      numbers.flatMap((number) =>
+        number >= 1 && number <= citations.length
+          ? tokenize(citations[number - 1].text)
+          : [],
+      ),
+    );
+    return [...claimTokens].some((token) => evidenceTokens.has(token));
+  });
+  const checks: VerificationCheck[] = [
+    { label: "已找到相关证据", passed: true },
+    { label: "引用编号有效", passed: validNumbers },
+    {
+      label: "事实句引用覆盖完整",
+      passed: claims.length > 0 && citationCoverage === 1,
+    },
+    { label: "引用片段可提供词项支撑", passed: claimsSupported },
+  ];
+  const passed = checks.every((check) => check.passed);
+
+  return {
+    verification: {
+      status: passed ? "pass" : "warning",
+      label: passed ? "验证通过" : "需要复核",
+      checks,
+    },
+    citationCoverage,
+  };
 }
 
 export function answerQuestion(
   index: RagIndex,
   query: string,
   limit = 3,
+  mode: RetrievalMode = "lexical",
 ): AnswerResult {
   const started = globalThis.performance?.now?.() ?? Date.now();
-  const retrieved = retrieve(index, query, limit);
+  const retrieved = retrieve(index, query, limit, mode);
   const citations: Citation[] = retrieved.map((chunk, indexValue) => ({
     number: indexValue + 1,
     chunkId: chunk.id,
     title: chunk.title,
     text: chunk.text,
     score: chunk.score,
+    lexicalScore: chunk.lexicalScore,
+    vectorScore: chunk.vectorScore,
   }));
-  const evidence = pickEvidenceSentences(retrieved, query);
   const topScore = retrieved[0]?.score ?? 0;
-  const confidence = confidenceFor(topScore, retrieved.length);
+  const evidenceAvailable =
+    retrieved.length > 0 && topScore >= MIN_EVIDENCE_SCORE[mode];
 
   let answer: string;
-  if (evidence.length === 0 || topScore < 0.65) {
+  if (!evidenceAvailable) {
     answer =
       "当前证据库没有找到足够相关的内容。系统选择拒答，请补充材料或换一个更具体的问题。";
   } else {
-    answer = evidence
+    answer = pickEvidenceSentences(retrieved, query)
       .map((item) => `${item.sentence}【${item.citation}】`)
       .join("");
   }
 
-  const citedNumbers = [...answer.matchAll(/【(\d+)】/g)].map((match) =>
-    Number(match[1]),
+  const { verification, citationCoverage } = verifyAnswer(
+    answer,
+    citations,
+    evidenceAvailable,
   );
-  const citationsValid =
-    citedNumbers.length > 0 &&
-    citedNumbers.every(
-      (number) => number >= 1 && number <= citations.length,
-    );
-  const evidenceAvailable = retrieved.length > 0 && topScore >= 0.65;
-  const refusedSafely = !evidenceAvailable && !citationsValid;
-  const passed = evidenceAvailable ? citationsValid : refusedSafely;
   const elapsed = (globalThis.performance?.now?.() ?? Date.now()) - started;
 
   return {
     answer,
     citations,
-    verification: {
-      status: passed ? "pass" : "warning",
-      label: passed ? "验证通过" : "需要复核",
-      checks: [
-        {
-          label: evidenceAvailable ? "已找到相关证据" : "低相关度时明确拒答",
-          passed: evidenceAvailable || refusedSafely,
-        },
-        {
-          label: evidenceAvailable ? "引用编号有效" : "未伪造引用",
-          passed: evidenceAvailable ? citationsValid : citedNumbers.length === 0,
-        },
-        {
-          label: "原文片段可回查",
-          passed: citations.length === retrieved.length,
-        },
-      ],
-    },
+    verification,
     metrics: {
       indexedChunks: index.chunks.length,
       retrievedChunks: retrieved.length,
       topScore,
-      confidence,
+      confidence: retrieved.length
+        ? confidenceFor(topScore, retrieved.length, mode)
+        : "—",
       elapsedMs: elapsed,
+      retrievalMode: mode,
+      citationCoverage,
     },
   };
 }

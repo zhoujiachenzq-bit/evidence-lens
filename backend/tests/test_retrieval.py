@@ -1,4 +1,23 @@
-from app.retrieval import StoredChunk, answer_question, chunk_text, retrieve, tokenize
+from app.models import CitationResponse
+from app.retrieval import (
+    StoredChunk,
+    answer_question,
+    chunk_text,
+    retrieve,
+    retrieve_with_strategy,
+    tokenize,
+    verify_answer,
+)
+
+
+class StubEmbeddingProvider:
+    name = "stub-semantic"
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        return [
+            [1.0, 0.0] if "framework" in text or "FastAPI" in text else [0.0, 1.0]
+            for text in texts
+        ]
 
 
 def test_tokenize_supports_english_and_chinese_bigrams() -> None:
@@ -46,3 +65,43 @@ def test_answer_emits_citations_and_refuses_weak_evidence() -> None:
     assert supported.verification.status == "pass"
     assert "选择拒答" in unsupported.answer
     assert unsupported.citations == []
+
+
+def test_vector_retrieval_can_match_without_shared_query_terms() -> None:
+    chunks = [
+        StoredChunk("api:0", "api", "API", "FastAPI 使用 Pydantic 定义接口契约。"),
+        StoredChunk("music:0", "music", "Music", "爵士乐通常包含即兴演奏。"),
+    ]
+
+    results = retrieve_with_strategy(
+        chunks,
+        "web framework",
+        2,
+        mode="vector",
+        embedding_provider=StubEmbeddingProvider(),
+    )
+
+    assert results[0].chunk.document_id == "api"
+    assert results[0].vector_score == 1
+
+
+def test_verifier_warns_when_a_fact_sentence_has_no_citation() -> None:
+    citations = [
+        CitationResponse(
+            number=1,
+            chunk_id="rag:0",
+            document_id="rag",
+            title="RAG",
+            text="RAG 答案必须展示引用，方便用户回查原文。",
+            score=1.0,
+        )
+    ]
+
+    verification, coverage = verify_answer(
+        "RAG 答案必须展示引用。【1】同时还需要人工复核。",
+        citations,
+        evidence_available=True,
+    )
+
+    assert verification.status == "warning"
+    assert coverage == 0.5

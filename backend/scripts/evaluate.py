@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from app.evaluation import EvaluationCase, evaluate_retrieval
+from app.providers import HashingEmbeddingProvider
 from app.retrieval import StoredChunk, chunk_text
 
 
@@ -31,18 +32,26 @@ def main() -> None:
         )
         for item in dataset["cases"]
     ]
-    report = evaluate_retrieval(chunks, cases, 3)
-
     print("EvidenceLens Python retrieval evaluation")
-    print(f"Cases: {report.cases}")
-    print(f"Recall@3: {report.recall_at_k:.3f}")
-    print(f"MRR: {report.mean_reciprocal_rank:.3f}")
-    for detail in report.details:
-        retrieved = ",".join(detail.retrieved_document_ids)
-        print(
-            f"- {detail.id}: recall={detail.recall:.2f}, "
-            f"rr={detail.reciprocal_rank:.2f}, retrieved={retrieved}"
+    provider = HashingEmbeddingProvider()
+    for mode in ("lexical", "vector", "hybrid"):
+        report = evaluate_retrieval(
+            chunks,
+            cases,
+            3,
+            retrieval_mode=mode,
+            embedding_provider=provider,
         )
+        print(f"\n[{mode}] provider={report.embedding_provider or 'none'}")
+        print(f"Cases: {report.cases}")
+        print(f"Recall@3: {report.recall_at_k:.3f}")
+        print(f"MRR: {report.mean_reciprocal_rank:.3f}")
+        for detail in report.details:
+            retrieved = ",".join(detail.retrieved_document_ids)
+            print(
+                f"- {detail.id}: recall={detail.recall:.2f}, "
+                f"rr={detail.reciprocal_rank:.2f}, retrieved={retrieved}"
+            )
 
 
 if __name__ == "__main__":

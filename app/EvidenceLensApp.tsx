@@ -1,12 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   answerQuestion,
   buildIndex,
   type AnswerResult,
+  type RetrievalMode,
   type SourceDocument,
 } from "../lib/rag";
+
+const API_BASE = "http://127.0.0.1:8000";
 
 const starterDocuments: SourceDocument[] = [
   {
@@ -53,28 +56,93 @@ const prompts = [
   "短期实习时间不足时应该如何补充证据？",
 ];
 
+const retrievalModes: Array<{
+  value: RetrievalMode;
+  label: string;
+  detail: string;
+}> = [
+  { value: "lexical", label: "关键词", detail: "BM25" },
+  { value: "vector", label: "向量", detail: "VECTOR" },
+  { value: "hybrid", label: "混合", detail: "HYBRID" },
+];
+
+type BackendHealth = {
+  status: "ok";
+  answer_provider: string | null;
+  embedding_provider: string;
+  documents: number;
+  chunks: number;
+};
+
+type ApiQueryResponse = {
+  answer: string;
+  citations: Array<{
+    number: number;
+    chunk_id: string;
+    title: string;
+    text: string;
+    score: number;
+    lexical_score: number;
+    vector_score: number;
+  }>;
+  verification: AnswerResult["verification"];
+  metrics: {
+    indexed_chunks: number;
+    retrieved_chunks: number;
+    top_score: number;
+    confidence: AnswerResult["metrics"]["confidence"];
+    elapsed_ms: number;
+    retrieval_mode: RetrievalMode;
+    embedding_provider: string | null;
+    answer_mode: string;
+    citation_coverage: number;
+  };
+};
+
 function emptyResult(): AnswerResult {
   return {
     answer: "选择一个问题，运行检索后查看带证据的回答。",
     citations: [],
-    verification: {
-      status: "idle",
-      label: "等待分析",
-      checks: [],
-    },
+    verification: { status: "idle", label: "等待分析", checks: [] },
     metrics: {
       indexedChunks: 0,
       retrievedChunks: 0,
       topScore: 0,
       confidence: "—",
       elapsedMs: 0,
+      retrievalMode: "hybrid",
+      citationCoverage: 0,
+    },
+  };
+}
+
+function mapApiResult(response: ApiQueryResponse): AnswerResult {
+  return {
+    answer: response.answer,
+    citations: response.citations.map((citation) => ({
+      number: citation.number,
+      chunkId: citation.chunk_id,
+      title: citation.title,
+      text: citation.text,
+      score: citation.score,
+      lexicalScore: citation.lexical_score,
+      vectorScore: citation.vector_score,
+    })),
+    verification: response.verification,
+    metrics: {
+      indexedChunks: response.metrics.indexed_chunks,
+      retrievedChunks: response.metrics.retrieved_chunks,
+      topScore: response.metrics.top_score,
+      confidence: response.metrics.confidence,
+      elapsedMs: response.metrics.elapsed_ms,
+      retrievalMode: response.metrics.retrieval_mode,
+      citationCoverage: response.metrics.citation_coverage,
     },
   };
 }
 
 export default function EvidenceLensApp() {
-  const [documents, setDocuments] =
-    useState<SourceDocument[]>(starterDocuments);
+  const [documents, setDocuments] = useState<SourceDocument[]>(starterDocuments);
   const [selectedIds, setSelectedIds] = useState<string[]>(
     starterDocuments.map((document) => document.id),
   );
@@ -82,11 +150,43 @@ export default function EvidenceLensApp() {
   const [customText, setCustomText] = useState("");
   const [result, setResult] = useState<AnswerResult>(emptyResult);
   const [isRunning, setIsRunning] = useState(false);
+  const [retrievalMode, setRetrievalMode] = useState<RetrievalMode>("hybrid");
+  const [backendHealth, setBackendHealth] = useState<BackendHealth | null>(null);
+  const [backendState, setBackendState] = useState<
+    "checking" | "connected" | "unavailable"
+  >("checking");
+  const [executionLabel, setExecutionLabel] = useState("等待运行");
+  const [notice, setNotice] = useState<string | null>(null);
 
   const activeDocuments = useMemo(
     () => documents.filter((document) => selectedIds.includes(document.id)),
     [documents, selectedIds],
   );
+
+  useEffect(() => {
+    const localHost = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+    if (!localHost) {
+      setBackendState("unavailable");
+      return;
+    }
+
+    const controller = new AbortController();
+    fetch(`${API_BASE}/health`, { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("后端未就绪");
+        return (await response.json()) as BackendHealth;
+      })
+      .then((health) => {
+        setBackendHealth(health);
+        setBackendState("connected");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setBackendState("unavailable");
+      });
+
+    return () => controller.abort();
+  }, []);
 
   function toggleDocument(id: string) {
     setSelectedIds((current) =>
@@ -113,52 +213,115 @@ export default function EvidenceLensApp() {
     setCustomText("");
   }
 
-  function runAnalysis() {
-    if (!question.trim() || activeDocuments.length === 0) return;
-    setIsRunning(true);
-    window.setTimeout(() => {
-      const index = buildIndex(activeDocuments);
-      setResult(answerQuestion(index, question, 3));
-      setIsRunning(false);
-    }, 260);
+  async function runRemoteAnalysis(): Promise<{
+    result: AnswerResult;
+    engine: string;
+  }> {
+    const documentIds = await Promise.all(
+      activeDocuments.map(async (document) => {
+        const response = await fetch(`${API_BASE}/v1/documents/text`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: document.title, text: document.text }),
+        });
+        if (!response.ok) throw new Error("材料写入失败");
+        const payload = (await response.json()) as { id: string };
+        return payload.id;
+      }),
+    );
+
+    const response = await fetch(`${API_BASE}/v1/query`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        question,
+        top_k: 3,
+        retrieval_mode: retrievalMode,
+        answer_mode: backendHealth?.answer_provider ? "llm" : "extractive",
+        document_ids: documentIds,
+      }),
+    });
+    if (!response.ok) throw new Error("分析请求失败");
+    const payload = (await response.json()) as ApiQueryResponse;
+    return { result: mapApiResult(payload), engine: payload.metrics.answer_mode };
   }
 
+  async function runAnalysis() {
+    if (!question.trim() || activeDocuments.length === 0) return;
+    setIsRunning(true);
+    setNotice(null);
+
+    try {
+      if (backendState === "connected") {
+        const remote = await runRemoteAnalysis();
+        setResult(remote.result);
+        setExecutionLabel(
+          remote.engine.includes("deepseek") ? "DeepSeek · API" : "Python API",
+        );
+      } else {
+        const index = buildIndex(activeDocuments);
+        setResult(answerQuestion(index, question, 3, retrievalMode));
+        setExecutionLabel("浏览器本地演示");
+      }
+    } catch {
+      const index = buildIndex(activeDocuments);
+      setResult(answerQuestion(index, question, 3, retrievalMode));
+      setExecutionLabel("浏览器本地降级");
+      setBackendState("unavailable");
+      setNotice("本机 API 连接中断，已自动切换为浏览器检索。");
+    } finally {
+      setIsRunning(false);
+    }
+  }
+
+  const backendLabel =
+    backendState === "checking"
+      ? "正在检测 API"
+      : backendState === "connected"
+        ? backendHealth?.answer_provider
+          ? "DeepSeek 已连接"
+          : "Python API 已连接"
+        : "本地演示模式";
+
   return (
-    <main className="app-shell">
+    <main className="app-shell" id="top">
       <header className="topbar">
         <a className="brand" href="#top" aria-label="EvidenceLens 首页">
-          <span className="brand-mark">EL</span>
-          <span>
+          <span className="brand-mark" aria-hidden="true">
+            <i />
+          </span>
+          <span className="brand-copy">
             EvidenceLens
-            <small>可追溯 RAG 实验室</small>
+            <small>TRACEABLE RAG STUDIO</small>
           </span>
         </a>
-        <div className="status-row">
-          <span className="status-dot" aria-hidden="true" />
-          本地检索模式
-          <span className="privacy-pill">材料不上传</span>
+        <div className="status-row" aria-live="polite">
+          <span className={`status-dot ${backendState}`} aria-hidden="true" />
+          {backendLabel}
+          <span className="version-pill">V0.3</span>
         </div>
       </header>
 
-      <section className="hero" id="top">
+      <section className="hero">
+        <div className="hero-index">
+          <span>01</span>
+          <p>Evidence-first<br />AI research</p>
+        </div>
         <div className="hero-copy">
-          <p className="eyebrow">EVIDENCE-FIRST RESEARCH</p>
+          <p className="eyebrow">GROUND EVERY ANSWER</p>
           <h1>
-            先找到证据，
+            证据，
             <br />
-            再组织答案。
+            <em>不靠感觉。</em>
           </h1>
           <p className="hero-lead">
-            一个可解释的检索增强研究助手。每个结论都附带原文片段、匹配分数和验证结果。
+            先检索，再生成。每个结论都带原文、分数和可回查的引用。
           </p>
         </div>
-        <div className="pipeline-card" aria-label="RAG 分析流程">
-          <div className="pipeline-heading">
-            <span>当前流水线</span>
-            <strong>DETERMINISTIC · V0.1</strong>
-          </div>
-          <ol className="pipeline">
-            {["切分材料", "BM25 检索", "证据组装", "引用验证"].map(
+        <div className="lens-stage" aria-label="EvidenceLens 分析流程">
+          <div className="lens-orbit"><span>EL</span></div>
+          <ol>
+            {["切分材料", "混合检索", "LLM 生成", "引用验证"].map(
               (step, index) => (
                 <li key={step}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
@@ -170,59 +333,24 @@ export default function EvidenceLensApp() {
         </div>
       </section>
 
-      <section className="metric-strip" aria-label="分析指标">
-        <Metric
-          label="INDEXED"
-          value={String(result.metrics.indexedChunks).padStart(2, "0")}
-          detail="片段已索引"
-        />
-        <Metric
-          label="RETRIEVED"
-          value={String(result.metrics.retrievedChunks).padStart(2, "0")}
-          detail="片段已召回"
-        />
-        <Metric
-          label="TOP SCORE"
-          value={result.metrics.topScore.toFixed(2)}
-          detail="最佳匹配"
-        />
-        <Metric
-          label="CONFIDENCE"
-          value={result.metrics.confidence}
-          detail={`${result.metrics.elapsedMs.toFixed(1)} ms`}
-        />
+      <section className="release-note" aria-label="v0.3 更新说明">
+        <div className="release-label"><span>NEW</span> V0.3</div>
+        <strong>混合检索、DeepSeek 生成与引用验证，现在共用一条流水线。</strong>
+        <p>{backendState === "connected" ? "材料仅保存在你的本机 SQLite 数据库。" : "公开演示中，材料仅留在当前浏览器。"}</p>
       </section>
 
-      <section className="release-note" aria-label="EvidenceLens v0.2 工程进展">
-        <div className="release-label">
-          <span>V0.2</span>
-          PYTHON SERVICE
-        </div>
-        <div className="release-copy">
-          <strong>FastAPI + SQLite 后端已经完成</strong>
-          <p>
-            支持 TXT、Markdown 和文本型 PDF 解析、持久化文档库、查询接口与
-            OpenAPI 文档，11 项 Python 测试全部通过。
-          </p>
-        </div>
-        <div className="release-boundary">
-          <span>线上边界</span>
-          当前页面仍使用浏览器内的确定性检索核心，不上传或保存你的材料。
-        </div>
+      <section className="metric-grid" aria-label="本次分析指标">
+        <Metric index="01" label="INDEXED" value={String(result.metrics.indexedChunks).padStart(2, "0")} detail="已索引片段" />
+        <Metric index="02" label="RETRIEVED" value={String(result.metrics.retrievedChunks).padStart(2, "0")} detail="已命中证据" />
+        <Metric index="03" label="TOP SCORE" value={result.metrics.topScore.toFixed(2)} detail={result.metrics.retrievalMode.toUpperCase()} />
+        <Metric index="04" label="COVERAGE" value={`${Math.round(result.metrics.citationCoverage * 100)}%`} detail={`${result.metrics.confidence}置信 · ${result.metrics.elapsedMs.toFixed(0)}ms`} />
       </section>
 
       <section className="workspace">
         <aside className="source-panel">
-          <div className="section-heading">
-            <div>
-              <p className="kicker">01 · SOURCE SET</p>
-              <h2>证据库</h2>
-            </div>
-            <span>{activeDocuments.length}/{documents.length}</span>
-          </div>
-
+          <SectionHeading index="01" kicker="SOURCE SET" title="证据库" meta={`${activeDocuments.length}/${documents.length}`} />
           <div className="document-list">
-            {documents.map((document) => {
+            {documents.map((document, index) => {
               const selected = selectedIds.includes(document.id);
               return (
                 <button
@@ -231,12 +359,10 @@ export default function EvidenceLensApp() {
                   onClick={() => toggleDocument(document.id)}
                   aria-pressed={selected}
                 >
-                  <span className="doc-index">
-                    {String(documents.indexOf(document) + 1).padStart(2, "0")}
-                  </span>
+                  <span className="doc-index">{String(index + 1).padStart(2, "0")}</span>
                   <span className="doc-copy">
                     <strong>{document.title}</strong>
-                    <small>{document.label} · {document.text.length} 字符</small>
+                    <small>{document.label} · {document.text.length} 字</small>
                   </span>
                   <span className="check">{selected ? "✓" : "+"}</span>
                 </button>
@@ -245,103 +371,92 @@ export default function EvidenceLensApp() {
           </div>
 
           <label className="paste-box">
-            <span>添加自己的材料</span>
+            <span>添加你的材料</span>
             <textarea
               value={customText}
               onChange={(event) => setCustomText(event.target.value)}
               placeholder="粘贴至少 80 字的论文摘要、课程笔记或技术文档…"
             />
           </label>
-          <button
-            className="secondary-button"
-            onClick={addDocument}
-            disabled={customText.trim().length < 80}
-          >
-            加入本地证据库
+          <button className="secondary-button" onClick={addDocument} disabled={customText.trim().length < 80}>
+            <span>加入证据库</span><span>→</span>
           </button>
         </aside>
 
         <div className="analysis-panel">
-          <div className="query-card">
-            <div className="section-heading query-heading">
-              <div>
-                <p className="kicker">02 · QUERY</p>
-                <h2>提出一个可验证的问题</h2>
-              </div>
-              <span>⌘↵</span>
+          <section className="query-card">
+            <SectionHeading index="02" kicker="QUERY" title="提出可验证的问题" meta="CTRL ↵" />
+            <div className="retrieval-switch" aria-label="检索模式">
+              {retrievalModes.map((mode) => (
+                <button
+                  key={mode.value}
+                  className={retrievalMode === mode.value ? "active" : ""}
+                  onClick={() => setRetrievalMode(mode.value)}
+                  aria-pressed={retrievalMode === mode.value}
+                >
+                  <span>{mode.label}</span><small>{mode.detail}</small>
+                </button>
+              ))}
             </div>
             <textarea
               className="query-input"
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               onKeyDown={(event) => {
-                if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
-                  runAnalysis();
-                }
+                if ((event.metaKey || event.ctrlKey) && event.key === "Enter") void runAnalysis();
               }}
               aria-label="研究问题"
             />
             <div className="prompt-row">
               {prompts.map((prompt) => (
-                <button key={prompt} onClick={() => setQuestion(prompt)}>
-                  {prompt}
-                </button>
+                <button key={prompt} onClick={() => setQuestion(prompt)}>{prompt}</button>
               ))}
             </div>
+            {notice && <p className="notice" role="status">{notice}</p>}
             <button
               className="primary-button"
-              onClick={runAnalysis}
-              disabled={
-                isRunning ||
-                activeDocuments.length === 0 ||
-                question.trim().length === 0
-              }
+              onClick={() => void runAnalysis()}
+              disabled={isRunning || activeDocuments.length === 0 || question.trim().length === 0}
             >
-              <span>{isRunning ? "正在检索…" : "运行证据分析"}</span>
-              <span aria-hidden="true">↗</span>
+              <span>{isRunning ? "正在检索与验证…" : "运行证据分析"}</span>
+              <span className="button-arrow" aria-hidden="true">↗</span>
             </button>
-          </div>
+          </section>
 
           <article className="answer-card" aria-live="polite">
-            <div className="answer-topline">
-              <p className="kicker">03 · GROUNDED ANSWER</p>
+            <div className="answer-aside">
+              <p className="section-index">03</p>
+              <p className="kicker">GROUNDED<br />ANSWER</p>
               <VerificationBadge result={result} />
             </div>
-            <p className="answer-text">{result.answer}</p>
-            {result.verification.checks.length > 0 && (
-              <div className="check-grid">
-                {result.verification.checks.map((check) => (
-                  <span key={check.label}>
-                    <b>{check.passed ? "✓" : "!"}</b>
-                    {check.label}
-                  </span>
-                ))}
-              </div>
-            )}
+            <div className="answer-main">
+              <div className="answer-engine"><span>{executionLabel}</span><span>{result.metrics.retrievalMode.toUpperCase()}</span></div>
+              <p className="answer-text">{result.answer}</p>
+              {result.verification.checks.length > 0 && (
+                <div className="check-grid">
+                  {result.verification.checks.map((check) => (
+                    <span key={check.label}><b>{check.passed ? "✓" : "!"}</b>{check.label}</span>
+                  ))}
+                </div>
+              )}
+            </div>
           </article>
 
           <section className="evidence-section">
-            <div className="section-heading compact">
-              <div>
-                <p className="kicker">04 · EVIDENCE</p>
-                <h2>命中的原文片段</h2>
-              </div>
-              <span>{result.citations.length} 条</span>
-            </div>
+            <SectionHeading index="04" kicker="EVIDENCE" title="命中的原文片段" meta={`${result.citations.length} 条`} />
             <div className="citation-list">
               {result.citations.length === 0 ? (
-                <div className="empty-evidence">
-                  运行一次分析后，这里会显示原文、文档来源和检索分数。
-                </div>
+                <div className="empty-evidence"><span>∅</span><p>运行一次分析后，这里会显示原文、文档来源和检索分数。</p></div>
               ) : (
                 result.citations.map((citation) => (
                   <article className="citation-card" key={citation.chunkId}>
-                    <div className="citation-meta">
-                      <span>【{citation.number}】</span>
-                      <strong>{citation.title}</strong>
-                      <small>SCORE {citation.score.toFixed(3)}</small>
+                    <div className="citation-number">【{citation.number}】</div>
+                    <div className="citation-body"><strong>{citation.title}</strong><p>{citation.text}</p></div>
+                    <div className="score-stack">
+                      <span><small>FINAL</small>{citation.score.toFixed(3)}</span>
+                      <span><small>BM25</small>{citation.lexicalScore.toFixed(3)}</span>
+                      <span><small>VECTOR</small>{citation.vectorScore.toFixed(3)}</span>
                     </div>
-                    <p>{citation.text}</p>
                   </article>
                 ))
               )}
@@ -351,25 +466,28 @@ export default function EvidenceLensApp() {
       </section>
 
       <footer>
-        <span>EvidenceLens v0.2</span>
-        <p>透明检索 · 明确拒答 · 可重复评测</p>
+        <div><strong>EvidenceLens</strong><span>V0.3 · 2026</span></div>
+        <p>先找到证据，再组织答案。</p>
         <span>Built by Jiachen Zhou</span>
       </footer>
     </main>
   );
 }
 
-function Metric({
-  label,
-  value,
-  detail,
-}: {
-  label: string;
-  value: string;
-  detail: string;
-}) {
+function SectionHeading({ index, kicker, title, meta }: { index: string; kicker: string; title: string; meta: string }) {
+  return (
+    <div className="section-heading">
+      <span className="section-index">{index}</span>
+      <div><p className="kicker">{kicker}</p><h2>{title}</h2></div>
+      <span className="section-meta">{meta}</span>
+    </div>
+  );
+}
+
+function Metric({ index, label, value, detail }: { index: string; label: string; value: string; detail: string }) {
   return (
     <div className="metric">
+      <span className="metric-index">{index}</span>
       <p>{label}</p>
       <strong>{value}</strong>
       <span>{detail}</span>
@@ -378,11 +496,9 @@ function Metric({
 }
 
 function VerificationBadge({ result }: { result: AnswerResult }) {
-  const status = result.verification.status;
   return (
-    <span className={`verification-badge ${status}`}>
-      <i aria-hidden="true" />
-      {result.verification.label}
+    <span className={`verification-badge ${result.verification.status}`}>
+      <i aria-hidden="true" />{result.verification.label}
     </span>
   );
 }

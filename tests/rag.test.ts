@@ -43,6 +43,16 @@ test("retrieve ranks the relevant document first", () => {
   assert.ok(results[0].score > 0);
 });
 
+test("hybrid retrieval exposes lexical and vector score components", () => {
+  const index = buildIndex(documents);
+  const results = retrieve(index, "RAG 引用", 2, "hybrid");
+
+  assert.equal(results[0].documentId, "rag");
+  assert.ok(results[0].lexicalScore > 0);
+  assert.ok(results[0].vectorScore > 0);
+  assert.ok(results[0].score > 0);
+});
+
 test("answerQuestion emits valid citations and passes verification", () => {
   const result = answerQuestion(
     buildIndex(documents),
@@ -63,4 +73,17 @@ test("answerQuestion refuses when no evidence is relevant", () => {
   assert.match(result.answer, /拒答/);
   assert.equal(result.verification.status, "pass");
   assert.doesNotMatch(result.answer, /【\d+】/);
+});
+
+test("hybrid answer reports complete citation coverage", () => {
+  const result = answerQuestion(
+    buildIndex(documents),
+    "RAG 系统为什么要展示引用？",
+    2,
+    "hybrid",
+  );
+
+  assert.equal(result.metrics.retrievalMode, "hybrid");
+  assert.equal(result.metrics.citationCoverage, 1);
+  assert.equal(result.verification.status, "pass");
 });

@@ -2,8 +2,6 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-const templateRoot = new URL("../", import.meta.url);
-
 async function render() {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
@@ -33,8 +31,10 @@ test("server-renders the EvidenceLens application", async () => {
   const html = await response.text();
   assert.match(html, /<title>EvidenceLens/);
   assert.match(html, /EvidenceLens/);
-  assert.match(html, /可追溯 RAG 实验室/);
-  assert.match(html, /本地检索模式/);
+  assert.match(html, /证据，/);
+  assert.match(html, /不靠感觉/);
+  assert.match(html, /TRACEABLE RAG STUDIO/);
+  assert.match(html, /DeepSeek 生成/);
   assert.doesNotMatch(
     html,
     /codex-preview|Your site is taking shape|react-loading-skeleton/i,

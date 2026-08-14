@@ -5,13 +5,14 @@ import "./globals.css";
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
   const host = requestHeaders.get("host") ?? "localhost:3000";
-  const protocol = host.startsWith("localhost") ? "http" : "https";
+  const localHost = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
+  const protocol = localHost ? "http" : "https";
   const socialImage = `${protocol}://${host}/og.png`;
   const description =
-    "一个强调证据引用、检索质量和答案自检的本地优先 RAG 作品集项目。";
+    "一个支持混合检索、证据引用和答案覆盖验证的本地优先 RAG 作品集项目。";
 
   return {
-    title: "EvidenceLens · 可追溯 RAG 研究助手",
+    title: "EvidenceLens · 证据，不靠感觉",
     description,
     openGraph: {
       title: "EvidenceLens",

@@ -1,8 +1,8 @@
 # EvidenceLens
 
-EvidenceLens is an evidence-first RAG portfolio project. It retrieves traceable
-document chunks, builds an extractive answer with inline citations, and verifies
-that every citation points to retrieved evidence.
+EvidenceLens is an evidence-first RAG portfolio project. It compares lexical,
+vector, and hybrid retrieval; produces answers with traceable citations; and
+checks whether factual sentences are covered by valid evidence references.
 
 ![EvidenceLens social preview](public/og.png)
 
@@ -12,62 +12,63 @@ that every citation points to retrieved evidence.
 | --- | --- | --- |
 | `v0.1.0` | Deterministic browser RAG baseline | Chunking, BM25 retrieval, citations, refusal, Recall@K/MRR |
 | `v0.2.0` | Python service and persistence | FastAPI, Pydantic, SQLite, TXT/Markdown/PDF parsing, API tests |
+| `v0.3.0` | Hybrid RAG and answer verification | Provider-agnostic embeddings, vector/hybrid ranking, optional cited LLM generation, citation coverage checks |
 
-The hosted browser preview is currently owner-only. The complete source,
-tests, local run instructions, and version history are public in this
-repository.
+The hosted browser demo stays local-first: pasted text remains in browser memory.
+Its vector mode uses a deterministic hashing baseline so the behavior is
+reproducible and does not pretend to be semantic. The Python API can use a real
+OpenAI-compatible embedding endpoint when configured.
 
 ## Why this project
 
-Current AI application roles repeatedly ask for Python engineering, document
-parsing, RAG, retrieval evaluation, APIs, testing, Docker, and deployment.
-EvidenceLens is designed as a four-week learning project that makes those skills
-observable instead of presenting course knowledge as production experience.
+AI application roles repeatedly ask for Python engineering, document parsing,
+RAG, retrieval evaluation, APIs, testing, deployment, and the ability to explain
+failure boundaries. EvidenceLens turns those requirements into observable,
+tested capabilities instead of presenting course knowledge as production
+experience.
 
 ## Current vertical slices
 
-### Browser demo (v0.1)
+### Browser demo
 
 - Local-first Chinese and English tokenization
 - Paragraph and sentence-aware chunking
-- BM25-style lexical retrieval
-- Extractive grounded answers with `【n】` citations
+- BM25 lexical retrieval
+- Deterministic hashing-vector retrieval
+- Weighted hybrid ranking with visible score components
+- Extractive grounded answers with inline citations
 - Explicit refusal when evidence is weak
-- Citation and evidence verification checks
-- Retrieval evaluation with Recall@K and MRR
-- Interactive browser demo with paste-your-own-text support
-- Unit tests for tokenization, chunking, ranking, citations, and refusal
+- Citation validity, factual-sentence coverage, and lexical support checks
+- Recall@K and MRR evaluation
+- Paste-your-own-text support without upload or persistence
 
-No document is uploaded by the hosted browser demo. It keeps pasted text in
-memory only.
-
-### Python service (v0.2)
+### Python API
 
 - FastAPI and Pydantic request/response contracts
 - SQLite persistence for document metadata and chunks
 - TXT, Markdown, and text-based PDF parsing
-- Document listing, deletion, upload, and query endpoints
-- Duplicate-content idempotency through SHA-256
-- A 5 MB upload limit and narrow file-type allowlist
-- Generated OpenAPI documentation
-- Unit and API integration tests with temporary databases
+- `lexical`, `vector`, and `hybrid` retrieval modes
+- Cached, provider-agnostic embedding interface
+- Offline hashing-vector fallback requiring no API key
+- Optional OpenAI-compatible semantic embeddings
+- Optional OpenAI-compatible LLM generation constrained to numbered evidence
+- Automatic fallback to lexical retrieval or extractive answers on provider errors
+- Citation coverage and unsupported-claim heuristics
+- Generated OpenAPI documentation and API integration tests
 
-The Python service is currently a local development service. It persists only
-extracted text; uploaded file bytes are not retained. The hosted demo does not
-send data to this service.
+## Evaluation baseline
 
-## Baseline result
+The current five-case synthetic dataset produces:
 
-The current five-case synthetic evaluation set scores:
+| Retrieval mode | Browser Recall@3 / MRR | Python Recall@3 / MRR |
+| --- | ---: | ---: |
+| BM25 lexical | `1.000 / 0.900` | `1.000 / 0.900` |
+| Hashing vector | `1.000 / 0.900` | `1.000 / 1.000` |
+| Hybrid | `1.000 / 0.900` | `1.000 / 0.900` |
 
-- Recall@3: `1.000`
-- MRR: `0.900`
-- TypeScript/browser tests: `8/8` passing
-- Python/backend tests: `11/11` passing
-
-This is a development baseline, not a claim of production quality. The dataset
-is deliberately small and will be expanded with ambiguous, adversarial, and
-real-document questions before semantic retrieval is added.
+This is a small development baseline, not a production-quality claim. The
+hashing-vector result measures a deterministic offline implementation, not a
+semantic model. A larger ambiguous and adversarial dataset is still required.
 
 ## Run
 
@@ -76,10 +77,10 @@ pnpm install
 pnpm dev
 ```
 
-Core retrieval tests can run with Node 24 without installing frontend packages:
+Core browser tests and evaluation:
 
 ```bash
-node --test tests/rag.test.ts
+node --test tests/rag.test.ts tests/evaluation.test.ts
 node scripts/evaluate.ts
 ```
 
@@ -91,47 +92,49 @@ backend/.venv/Scripts/python -m pip install -r backend/requirements.txt
 backend/.venv/Scripts/python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
-Its OpenAPI interface is available at `http://127.0.0.1:8000/docs`.
+Open `http://127.0.0.1:8000/docs` for the generated OpenAPI interface. Copy
+`backend/.env.example` to your preferred local environment configuration if you
+want semantic embeddings or LLM generation. Never commit real API keys.
 
-## Four-week roadmap
+Example query:
 
-### Week 1: reliable retrieval core
+```json
+{
+  "question": "为什么答案必须附带引用？",
+  "top_k": 3,
+  "retrieval_mode": "hybrid",
+  "answer_mode": "extractive"
+}
+```
 
-- Finish the deterministic vertical slice
-- Add an evaluation dataset with Recall@K and MRR
-- Record baseline retrieval quality and failure cases
+## Roadmap
 
-### Week 2: Python service
+### Completed
 
-- Completed: FastAPI backend with Pydantic contracts
-- Completed: TXT, Markdown, and text-based PDF parsing
-- Completed: SQLite document and chunk persistence
-- Completed: API and integration tests
+- v0.1: deterministic retrieval, citations, refusal, and evaluation
+- v0.2: Python API, persistence, parsers, and integration tests
+- v0.3: configurable embeddings, vector/hybrid comparison, optional cited LLM
+  answers, and stricter answer verification
 
-### Week 3: semantic RAG and verifier
+### Next: delivery evidence
 
-- Add provider-agnostic embeddings and vector search
-- Compare lexical, vector, and hybrid retrieval
-- Add an optional LLM adapter for cited synthesis
-- Add a verifier that checks citation coverage and unsupported claims
-
-### Week 4: delivery evidence
-
-- Add Docker, CI, structured logs, and deployment
+- Add Docker and continuous integration
+- Expand the evaluation set with ambiguous, adversarial, and real-document cases
+- Add structured logs and latency/error summaries
 - Publish an architecture diagram and evaluation report
-- Record a short demo video
-- Write an honest project retrospective with known limitations
+- Record a short demo and write an honest engineering retrospective
 
 ## Known limitations
 
-- V0.2 still uses lexical retrieval rather than semantic embeddings.
-- Chinese tokenization uses characters and bigrams, not a production segmenter.
-- The answer builder is extractive and deterministic; it is not yet connected to
-  an LLM.
-- PDF support extracts embedded text only; scanned documents require future OCR.
-- SQLite is local and single-instance. The hosted demo is not connected to it.
-- There is no authentication, authorization, or multi-user isolation.
+- The hosted demo uses hashing vectors rather than a semantic embedding model.
+- Embeddings are cached in memory and are recomputed after a service restart.
+- The current hybrid ranker uses a fixed weighted fusion rather than a learned
+  reranker.
+- The support verifier uses citation coverage and lexical overlap heuristics; it
+  cannot prove factual entailment.
+- PDF support extracts embedded text only; scanned documents require OCR.
+- SQLite is local and single-instance, with no authentication or user isolation.
 - Confidence is a transparent retrieval heuristic, not a calibrated probability.
 
-These limitations are intentional and documented. Each roadmap step should add a
-measurable capability rather than hide missing engineering behind a chat UI.
+These boundaries are intentional and documented. Each release adds a measurable
+capability rather than hiding missing engineering behind a chat interface.

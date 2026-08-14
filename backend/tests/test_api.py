@@ -26,6 +26,8 @@ def test_health_and_empty_query(tmp_path: Path) -> None:
         )
 
     assert health.status_code == 200
+    assert health.json()["version"] == "0.3.0"
+    assert health.json()["retrieval_modes"] == ["lexical", "vector", "hybrid"]
     assert health.json()["documents"] == 0
     assert query.status_code == 200
     assert "选择拒答" in query.json()["answer"]
@@ -50,6 +52,8 @@ def test_text_document_persists_and_can_be_queried(tmp_path: Path) -> None:
     assert created.json()["chunk_count"] == 1
     assert "【1】" in query.json()["answer"]
     assert query.json()["citations"][0]["title"] == "后端说明"
+    assert query.json()["metrics"]["retrieval_mode"] == "hybrid"
+    assert query.json()["metrics"]["embedding_provider"] == "hashing-vector-v1"
     assert len(documents.json()) == 1
 
 
@@ -68,6 +72,44 @@ def test_duplicate_content_is_idempotent(tmp_path: Path) -> None:
     assert first.json()["id"] == second.json()["id"]
     assert second.json()["created"] is False
     assert len(documents.json()) == 1
+
+
+def test_query_can_be_limited_to_selected_documents(tmp_path: Path) -> None:
+    unrelated_text = (
+        "这份材料介绍校园摄影展的展陈规划、海报排版和灯光方案。"
+        "团队需要完成场地测量、作品编号、讲解词和观众动线设计。"
+        "展览结束后还要汇总反馈，整理后续宣传所需的图文素材。"
+    )
+    with client_for(tmp_path / "test.db") as client:
+        relevant = client.post(
+            "/v1/documents/text",
+            json={"title": "后端说明", "text": SAMPLE_TEXT},
+        ).json()
+        unrelated = client.post(
+            "/v1/documents/text",
+            json={"title": "摄影展规划", "text": unrelated_text},
+        ).json()
+
+        selected_query = client.post(
+            "/v1/query",
+            json={
+                "question": "SQLite 保存了什么？",
+                "retrieval_mode": "lexical",
+                "document_ids": [relevant["id"]],
+            },
+        )
+        excluded_query = client.post(
+            "/v1/query",
+            json={
+                "question": "SQLite 保存了什么？",
+                "retrieval_mode": "lexical",
+                "document_ids": [unrelated["id"]],
+            },
+        )
+
+    assert selected_query.json()["citations"][0]["title"] == "后端说明"
+    assert excluded_query.json()["citations"] == []
+    assert "选择拒答" in excluded_query.json()["answer"]
 
 
 def test_markdown_upload_and_delete(tmp_path: Path) -> None:

@@ -5,6 +5,7 @@ import re
 import time
 from collections import Counter
 from dataclasses import dataclass
+from typing import Literal
 
 from .models import (
     CitationResponse,
@@ -13,7 +14,15 @@ from .models import (
     VerificationCheck,
     VerificationResponse,
 )
+from .providers import (
+    CitedAnswerProvider,
+    EmbeddingProvider,
+    HashingEmbeddingProvider,
+    ProviderError,
+)
 
+
+RetrievalMode = Literal["lexical", "vector", "hybrid"]
 
 STOP_WORDS = {
     "the",
@@ -45,7 +54,11 @@ STOP_WORDS = {
     "是",
 }
 
-MIN_EVIDENCE_SCORE = 0.5
+MIN_EVIDENCE_SCORE = {
+    "lexical": 0.5,
+    "vector": 0.12,
+    "hybrid": 0.22,
+}
 
 
 @dataclass(frozen=True)
@@ -70,6 +83,8 @@ class IndexedChunk:
 class ScoredChunk:
     chunk: IndexedChunk
     score: float
+    lexical_score: float = 0.0
+    vector_score: float = 0.0
 
 
 def token_weight(token: str) -> float:
@@ -147,15 +162,10 @@ def build_index(chunks: list[StoredChunk]) -> list[IndexedChunk]:
     ]
 
 
-def retrieve(
-    chunks: list[StoredChunk],
-    query: str,
-    limit: int = 3,
-) -> list[ScoredChunk]:
-    index = build_index(chunks)
+def _lexical_scores(index: list[IndexedChunk], query: str) -> dict[str, float]:
     query_tokens = set(tokenize(query))
     if not index or not query_tokens:
-        return []
+        return {}
 
     document_frequency: Counter[str] = Counter()
     for chunk in index:
@@ -164,7 +174,7 @@ def retrieve(
     average_length = sum(len(chunk.tokens) for chunk in index) / len(index)
     k1 = 1.5
     b = 0.75
-    scored: list[ScoredChunk] = []
+    scores: dict[str, float] = {}
 
     for chunk in index:
         score = 0.0
@@ -189,7 +199,95 @@ def retrieve(
                 )
             )
         if score > 0:
-            scored.append(ScoredChunk(chunk=chunk, score=score))
+            scores[chunk.id] = score
+
+    return scores
+
+
+def retrieve(
+    chunks: list[StoredChunk],
+    query: str,
+    limit: int = 3,
+) -> list[ScoredChunk]:
+    """Return the v0.2 BM25-compatible lexical ranking."""
+
+    index = build_index(chunks)
+    lexical_scores = _lexical_scores(index, query)
+    scored = [
+        ScoredChunk(
+            chunk=chunk,
+            score=lexical_scores[chunk.id],
+            lexical_score=lexical_scores[chunk.id],
+        )
+        for chunk in index
+        if chunk.id in lexical_scores
+    ]
+    return sorted(scored, key=lambda item: item.score, reverse=True)[:limit]
+
+
+def cosine_similarity(left: list[float], right: list[float]) -> float:
+    if not left or len(left) != len(right):
+        raise ProviderError("Embedding vectors have incompatible dimensions.")
+    left_norm = math.sqrt(sum(value * value for value in left))
+    right_norm = math.sqrt(sum(value * value for value in right))
+    if left_norm == 0 or right_norm == 0:
+        return 0.0
+    return sum(a * b for a, b in zip(left, right, strict=True)) / (
+        left_norm * right_norm
+    )
+
+
+def retrieve_with_strategy(
+    chunks: list[StoredChunk],
+    query: str,
+    limit: int = 3,
+    *,
+    mode: RetrievalMode = "hybrid",
+    embedding_provider: EmbeddingProvider | None = None,
+) -> list[ScoredChunk]:
+    if mode == "lexical":
+        return retrieve(chunks, query, limit)
+
+    index = build_index(chunks)
+    if not index or not query.strip():
+        return []
+
+    provider = embedding_provider or HashingEmbeddingProvider()
+    vectors = provider.embed([query, *(chunk.text for chunk in index)])
+    if len(vectors) != len(index) + 1:
+        raise ProviderError("Embedding provider returned the wrong vector count.")
+
+    query_vector = vectors[0]
+    vector_scores = {
+        chunk.id: max(cosine_similarity(query_vector, vector), 0.0)
+        for chunk, vector in zip(index, vectors[1:], strict=True)
+    }
+    lexical_scores = _lexical_scores(index, query)
+    maximum_lexical = max(lexical_scores.values(), default=0.0)
+
+    scored: list[ScoredChunk] = []
+    for chunk in index:
+        lexical_score = lexical_scores.get(chunk.id, 0.0)
+        vector_score = vector_scores.get(chunk.id, 0.0)
+        if mode == "vector":
+            score = vector_score
+            relevant_signal = vector_score >= 0.03
+        else:
+            normalized_lexical = (
+                lexical_score / maximum_lexical if maximum_lexical else 0.0
+            )
+            score = 0.6 * normalized_lexical + 0.4 * vector_score
+            relevant_signal = lexical_score > 0 or vector_score >= 0.08
+
+        if relevant_signal and score > 0:
+            scored.append(
+                ScoredChunk(
+                    chunk=chunk,
+                    score=score,
+                    lexical_score=lexical_score,
+                    vector_score=vector_score,
+                )
+            )
 
     return sorted(scored, key=lambda item: item.score, reverse=True)[:limit]
 
@@ -220,6 +318,12 @@ def pick_evidence_sentences(
             if relevance > 0:
                 candidates.append((sentence, citation_number, relevance))
 
+    if not candidates:
+        for citation_number, item in enumerate(retrieved[:2], start=1):
+            sentences = [sentence for sentence in split_sentences(item.chunk.text) if len(sentence) >= 12]
+            if sentences:
+                candidates.append((sentences[0], citation_number, item.score))
+
     candidates.sort(key=lambda item: item[2], reverse=True)
     unique: list[tuple[str, int, float]] = []
     seen: set[str] = set()
@@ -233,24 +337,131 @@ def pick_evidence_sentences(
     return unique
 
 
-def confidence_for(score: float, retrieved_count: int) -> str:
-    if retrieved_count >= 2 and score >= 4:
+def confidence_for(
+    score: float,
+    retrieved_count: int,
+    mode: RetrievalMode,
+) -> str:
+    threshold = MIN_EVIDENCE_SCORE[mode]
+    if retrieved_count >= 2 and score >= threshold * 2:
         return "高"
-    if retrieved_count >= 1 and score >= 1.5:
+    if retrieved_count >= 1 and score >= threshold:
         return "中"
     return "低"
+
+
+def _answer_claims(answer: str) -> list[str]:
+    segments = re.findall(
+        r".+?(?:[。！？!?](?:【\d+】)*|$)",
+        answer.replace("\n", " "),
+    )
+    return [
+        segment.strip()
+        for segment in segments
+        if len(re.sub(r"【\d+】", "", segment).strip()) >= 6
+    ]
+
+
+def verify_answer(
+    answer: str,
+    citations: list[CitationResponse],
+    *,
+    evidence_available: bool,
+) -> tuple[VerificationResponse, float]:
+    cited_numbers = [int(number) for number in re.findall(r"【(\d+)】", answer)]
+    valid_numbers = bool(cited_numbers) and all(
+        1 <= number <= len(citations) for number in cited_numbers
+    )
+
+    if not evidence_available:
+        refused = (
+            "证据不足" in answer
+            or "选择拒答" in answer
+            or "没有找到足够相关" in answer
+        )
+        passed = refused and not cited_numbers
+        return (
+            VerificationResponse(
+                status="pass" if passed else "warning",
+                label="验证通过" if passed else "需要复核",
+                checks=[
+                    VerificationCheck(label="低相关度时明确拒答", passed=refused),
+                    VerificationCheck(label="未伪造引用", passed=not cited_numbers),
+                    VerificationCheck(label="原文片段可回查", passed=True),
+                ],
+            ),
+            1.0 if passed else 0.0,
+        )
+
+    claims = _answer_claims(answer)
+    cited_claims = [claim for claim in claims if re.search(r"【\d+】", claim)]
+    citation_coverage = len(cited_claims) / len(claims) if claims else 0.0
+
+    claims_supported = True
+    for claim in cited_claims:
+        claim_tokens = set(tokenize(re.sub(r"【\d+】", "", claim)))
+        claim_numbers = [int(number) for number in re.findall(r"【(\d+)】", claim)]
+        evidence_tokens = {
+            token
+            for number in claim_numbers
+            if 1 <= number <= len(citations)
+            for token in tokenize(citations[number - 1].text)
+        }
+        if not claim_tokens or not claim_tokens.intersection(evidence_tokens):
+            claims_supported = False
+            break
+
+    checks = [
+        VerificationCheck(label="已找到相关证据", passed=True),
+        VerificationCheck(label="引用编号有效", passed=valid_numbers),
+        VerificationCheck(
+            label="事实句引用覆盖完整",
+            passed=bool(claims) and citation_coverage == 1.0,
+        ),
+        VerificationCheck(label="引用片段可提供词项支撑", passed=claims_supported),
+    ]
+    passed = all(check.passed for check in checks)
+    return (
+        VerificationResponse(
+            status="pass" if passed else "warning",
+            label="验证通过" if passed else "需要复核",
+            checks=checks,
+        ),
+        citation_coverage,
+    )
 
 
 def answer_question(
     chunks: list[StoredChunk],
     query: str,
     limit: int = 3,
+    *,
+    retrieval_mode: RetrievalMode = "lexical",
+    embedding_provider: EmbeddingProvider | None = None,
+    answer_mode: Literal["extractive", "llm"] = "extractive",
+    answer_provider: CitedAnswerProvider | None = None,
 ) -> QueryResponse:
     started = time.perf_counter()
-    retrieved = retrieve(chunks, query, limit)
+    used_mode: str = retrieval_mode
+    try:
+        retrieved = retrieve_with_strategy(
+            chunks,
+            query,
+            limit,
+            mode=retrieval_mode,
+            embedding_provider=embedding_provider,
+        )
+    except ProviderError:
+        retrieved = retrieve(chunks, query, limit)
+        used_mode = "lexical-fallback"
+
     top_score = retrieved[0].score if retrieved else 0.0
-    evidence = pick_evidence_sentences(retrieved, query)
-    evidence_available = bool(evidence) and top_score >= MIN_EVIDENCE_SCORE
+    threshold_mode: RetrievalMode = (
+        retrieval_mode if used_mode == retrieval_mode else "lexical"
+    )
+    evidence_available = bool(retrieved) and top_score >= MIN_EVIDENCE_SCORE[
+        threshold_mode
+    ]
 
     citations = [
         CitationResponse(
@@ -260,72 +471,66 @@ def answer_question(
             title=item.chunk.title,
             text=item.chunk.text,
             score=item.score,
+            lexical_score=item.lexical_score,
+            vector_score=item.vector_score,
         )
         for index, item in enumerate(retrieved, start=1)
     ]
 
-    if evidence_available:
-        answer = "".join(
-            f"{sentence}【{citation_number}】"
-            for sentence, citation_number, _ in evidence
-        )
-    else:
+    generation_mode = "extractive"
+    if not evidence_available:
         answer = (
             "当前证据库没有找到足够相关的内容。系统选择拒答，"
             "请补充材料或换一个更具体的问题。"
         )
+    elif answer_mode == "llm" and answer_provider is not None:
+        try:
+            answer = answer_provider.generate(
+                question=query,
+                evidence=[
+                    (index, item.chunk.title, item.chunk.text)
+                    for index, item in enumerate(retrieved, start=1)
+                ],
+            )
+            generation_mode = answer_provider.name
+        except ProviderError:
+            evidence = pick_evidence_sentences(retrieved, query)
+            answer = "".join(
+                f"{sentence}【{citation_number}】"
+                for sentence, citation_number, _ in evidence
+            )
+            generation_mode = "extractive-fallback"
+    else:
+        evidence = pick_evidence_sentences(retrieved, query)
+        answer = "".join(
+            f"{sentence}【{citation_number}】"
+            for sentence, citation_number, _ in evidence
+        )
 
-    cited_numbers = [
-        int(number) for number in re.findall(r"【(\d+)】", answer)
-    ]
-    citations_valid = bool(cited_numbers) and all(
-        1 <= number <= len(citations) for number in cited_numbers
+    verification, citation_coverage = verify_answer(
+        answer,
+        citations,
+        evidence_available=evidence_available,
     )
-    refused_safely = not evidence_available and not cited_numbers
-    passed = citations_valid if evidence_available else refused_safely
+    provider_name = embedding_provider.name if embedding_provider else None
 
     return QueryResponse(
         answer=answer,
         citations=citations,
-        verification=VerificationResponse(
-            status="pass" if passed else "warning",
-            label="验证通过" if passed else "需要复核",
-            checks=[
-                VerificationCheck(
-                    label=(
-                        "已找到相关证据"
-                        if evidence_available
-                        else "低相关度时明确拒答"
-                    ),
-                    passed=evidence_available or refused_safely,
-                ),
-                VerificationCheck(
-                    label=(
-                        "引用编号有效"
-                        if evidence_available
-                        else "未伪造引用"
-                    ),
-                    passed=(
-                        citations_valid
-                        if evidence_available
-                        else not cited_numbers
-                    ),
-                ),
-                VerificationCheck(
-                    label="原文片段可回查",
-                    passed=len(citations) == len(retrieved),
-                ),
-            ],
-        ),
+        verification=verification,
         metrics=QueryMetrics(
             indexed_chunks=len(chunks),
             retrieved_chunks=len(retrieved),
             top_score=top_score,
             confidence=(
-                confidence_for(top_score, len(retrieved))
+                confidence_for(top_score, len(retrieved), threshold_mode)
                 if retrieved
                 else "—"
             ),
             elapsed_ms=(time.perf_counter() - started) * 1_000,
+            retrieval_mode=used_mode,
+            embedding_provider=provider_name,
+            answer_mode=generation_mode,
+            citation_coverage=citation_coverage,
         ),
     )

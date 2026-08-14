@@ -30,6 +30,9 @@ class DeleteResponse(BaseModel):
 class QueryRequest(BaseModel):
     question: str = Field(min_length=2, max_length=1_000)
     top_k: int = Field(default=3, ge=1, le=8)
+    retrieval_mode: Literal["lexical", "vector", "hybrid"] = "hybrid"
+    answer_mode: Literal["extractive", "llm"] = "extractive"
+    document_ids: list[str] | None = Field(default=None, max_length=100)
 
 
 class CitationResponse(BaseModel):
@@ -39,6 +42,8 @@ class CitationResponse(BaseModel):
     title: str
     text: str
     score: float
+    lexical_score: float = 0.0
+    vector_score: float = 0.0
 
 
 class VerificationCheck(BaseModel):
@@ -58,6 +63,10 @@ class QueryMetrics(BaseModel):
     top_score: float
     confidence: Literal["高", "中", "低", "—"]
     elapsed_ms: float
+    retrieval_mode: str = "lexical"
+    embedding_provider: str | None = None
+    answer_mode: str = "extractive"
+    citation_coverage: float = 0.0
 
 
 class QueryResponse(BaseModel):
@@ -73,3 +82,6 @@ class HealthResponse(BaseModel):
     version: str
     documents: int
     chunks: int
+    embedding_provider: str
+    answer_provider: str | None
+    retrieval_modes: list[str]

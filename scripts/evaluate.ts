@@ -17,18 +17,22 @@ const datasetUrl = new URL(
 const dataset = JSON.parse(
   readFileSync(datasetUrl, "utf8"),
 ) as Dataset;
-const report = evaluateRetrieval(
-  buildIndex(dataset.documents),
-  dataset.cases,
-  3,
-);
-
 console.log(`EvidenceLens retrieval evaluation`);
-console.log(`Cases: ${report.cases}`);
-console.log(`Recall@3: ${report.recallAtK.toFixed(3)}`);
-console.log(`MRR: ${report.meanReciprocalRank.toFixed(3)}`);
-for (const detail of report.details) {
-  console.log(
-    `- ${detail.id}: recall=${detail.recall.toFixed(2)}, rr=${detail.reciprocalRank.toFixed(2)}, retrieved=${detail.retrievedDocumentIds.join(",")}`,
+const index = buildIndex(dataset.documents);
+for (const retrievalMode of ["lexical", "vector", "hybrid"] as const) {
+  const report = evaluateRetrieval(
+    index,
+    dataset.cases,
+    3,
+    retrievalMode,
   );
+  console.log(`\n[${retrievalMode}]`);
+  console.log(`Cases: ${report.cases}`);
+  console.log(`Recall@3: ${report.recallAtK.toFixed(3)}`);
+  console.log(`MRR: ${report.meanReciprocalRank.toFixed(3)}`);
+  for (const detail of report.details) {
+    console.log(
+      `- ${detail.id}: recall=${detail.recall.toFixed(2)}, rr=${detail.reciprocalRank.toFixed(2)}, retrieved=${detail.retrievedDocumentIds.join(",")}`,
+    );
+  }
 }

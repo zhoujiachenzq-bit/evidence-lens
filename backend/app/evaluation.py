@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .retrieval import StoredChunk, retrieve
+from .providers import EmbeddingProvider
+from .retrieval import RetrievalMode, StoredChunk, retrieve_with_strategy
 
 
 @dataclass(frozen=True)
@@ -22,6 +23,8 @@ class EvaluationDetail:
 
 @dataclass(frozen=True)
 class EvaluationReport:
+    retrieval_mode: str
+    embedding_provider: str | None
     cases: int
     recall_at_k: float
     mean_reciprocal_rank: float
@@ -32,12 +35,22 @@ def evaluate_retrieval(
     chunks: list[StoredChunk],
     cases: list[EvaluationCase],
     k: int = 3,
+    *,
+    retrieval_mode: RetrievalMode = "lexical",
+    embedding_provider: EmbeddingProvider | None = None,
 ) -> EvaluationReport:
     details: list[EvaluationDetail] = []
 
     for case in cases:
         retrieved_document_ids = tuple(
-            item.chunk.document_id for item in retrieve(chunks, case.question, k)
+            item.chunk.document_id
+            for item in retrieve_with_strategy(
+                chunks,
+                case.question,
+                k,
+                mode=retrieval_mode,
+                embedding_provider=embedding_provider,
+            )
         )
         unique_retrieved = set(retrieved_document_ids)
         relevant_retrieved = [
@@ -72,6 +85,10 @@ def evaluate_retrieval(
 
     divisor = max(len(cases), 1)
     return EvaluationReport(
+        retrieval_mode=retrieval_mode,
+        embedding_provider=(
+            embedding_provider.name if embedding_provider is not None else None
+        ),
         cases=len(cases),
         recall_at_k=sum(detail.recall for detail in details) / divisor,
         mean_reciprocal_rank=(

@@ -151,16 +151,25 @@ class DocumentRepository:
             ).fetchall()
         return [self._row_to_document(row, created=False) for row in rows]
 
-    def list_chunks(self) -> list[StoredChunk]:
+    def list_chunks(
+        self,
+        document_ids: list[str] | None = None,
+    ) -> list[StoredChunk]:
         with self.connect() as connection:
-            rows = connection.execute(
-                """
+            query = """
                 SELECT c.id, c.document_id, d.title, c.text
                 FROM chunks c
                 JOIN documents d ON d.id = c.document_id
-                ORDER BY d.created_at DESC, c.chunk_index ASC
-                """
-            ).fetchall()
+            """
+            parameters: tuple[str, ...] = ()
+            if document_ids is not None:
+                if not document_ids:
+                    return []
+                placeholders = ", ".join("?" for _ in document_ids)
+                query += f" WHERE c.document_id IN ({placeholders})"
+                parameters = tuple(document_ids)
+            query += " ORDER BY d.created_at DESC, c.chunk_index ASC"
+            rows = connection.execute(query, parameters).fetchall()
         return [
             StoredChunk(
                 id=row["id"],
