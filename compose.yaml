@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      EVIDENCE_LENS_DB: /data/evidence_lens.db
+      EVIDENCE_LENS_EMBEDDING_PROVIDER: ${EVIDENCE_LENS_EMBEDDING_PROVIDER:-hashing}
+      EVIDENCE_LENS_FASTEMBED_MODEL: ${EVIDENCE_LENS_FASTEMBED_MODEL:-BAAI/bge-small-zh-v1.5}
+      EVIDENCE_LENS_MODEL_CACHE: /app/backend/.model-cache
+      EVIDENCE_LENS_CHAT_BASE_URL: ${EVIDENCE_LENS_CHAT_BASE_URL:-}
+      EVIDENCE_LENS_CHAT_API_KEY: ${EVIDENCE_LENS_CHAT_API_KEY:-}
+      EVIDENCE_LENS_CHAT_MODEL: ${EVIDENCE_LENS_CHAT_MODEL:-}
+    volumes:
+      - evidence-data:/data
+      - model-cache:/app/backend/.model-cache
+    restart: unless-stopped
+
+volumes:
+  evidence-data:
+  model-cache:

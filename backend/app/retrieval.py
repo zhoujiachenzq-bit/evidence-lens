@@ -253,14 +253,14 @@ def retrieve_with_strategy(
         return []
 
     provider = embedding_provider or HashingEmbeddingProvider()
-    vectors = provider.embed([query, *(chunk.text for chunk in index)])
-    if len(vectors) != len(index) + 1:
+    query_vector = provider.embed_query(query)
+    vectors = provider.embed_documents([chunk.text for chunk in index])
+    if len(vectors) != len(index):
         raise ProviderError("Embedding provider returned the wrong vector count.")
 
-    query_vector = vectors[0]
     vector_scores = {
         chunk.id: max(cosine_similarity(query_vector, vector), 0.0)
-        for chunk, vector in zip(index, vectors[1:], strict=True)
+        for chunk, vector in zip(index, vectors, strict=True)
     }
     lexical_scores = _lexical_scores(index, query)
     maximum_lexical = max(lexical_scores.values(), default=0.0)
@@ -341,13 +341,50 @@ def confidence_for(
     score: float,
     retrieved_count: int,
     mode: RetrievalMode,
+    provider_name: str | None = None,
 ) -> str:
-    threshold = MIN_EVIDENCE_SCORE[mode]
+    threshold = evidence_threshold(mode, provider_name)
     if retrieved_count >= 2 and score >= threshold * 2:
         return "高"
     if retrieved_count >= 1 and score >= threshold:
         return "中"
     return "低"
+
+
+def evidence_threshold(mode: RetrievalMode, provider_name: str | None) -> float:
+    if provider_name and provider_name.startswith("fastembed:"):
+        if mode == "vector":
+            return 0.50
+        if mode == "hybrid":
+            return 0.40
+    return MIN_EVIDENCE_SCORE[mode]
+
+
+def evidence_is_sufficient(
+    retrieved: list[ScoredChunk],
+    query: str,
+    mode: RetrievalMode,
+    provider_name: str | None = None,
+) -> bool:
+    if not retrieved:
+        return False
+    top = retrieved[0]
+    query_tokens = set(tokenize(query))
+    query_weight = sum(token_weight(token) for token in query_tokens) or 1.0
+    chunk_tokens = set(top.chunk.tokens)
+    lexical_coverage = sum(
+        token_weight(token) for token in query_tokens.intersection(chunk_tokens)
+    ) / query_weight
+    lexical_signal = lexical_coverage >= 0.20 or (
+        lexical_coverage >= 0.10 and top.lexical_score >= 4.0
+    )
+    vector_signal = top.vector_score >= evidence_threshold("vector", provider_name)
+
+    if mode == "lexical":
+        return lexical_signal
+    if mode == "vector":
+        return top.score >= evidence_threshold("vector", provider_name)
+    return lexical_signal or vector_signal
 
 
 def _answer_claims(answer: str) -> list[str]:
@@ -440,9 +477,12 @@ def answer_question(
     embedding_provider: EmbeddingProvider | None = None,
     answer_mode: Literal["extractive", "llm"] = "extractive",
     answer_provider: CitedAnswerProvider | None = None,
+    request_id: str | None = None,
 ) -> QueryResponse:
     started = time.perf_counter()
+    fallback_reasons: list[str] = []
     used_mode: str = retrieval_mode
+    retrieval_started = time.perf_counter()
     try:
         retrieved = retrieve_with_strategy(
             chunks,
@@ -454,14 +494,19 @@ def answer_question(
     except ProviderError:
         retrieved = retrieve(chunks, query, limit)
         used_mode = "lexical-fallback"
+        fallback_reasons.append("embedding_provider_error")
+    retrieval_ms = (time.perf_counter() - retrieval_started) * 1_000
 
     top_score = retrieved[0].score if retrieved else 0.0
     threshold_mode: RetrievalMode = (
         retrieval_mode if used_mode == retrieval_mode else "lexical"
     )
-    evidence_available = bool(retrieved) and top_score >= MIN_EVIDENCE_SCORE[
-        threshold_mode
-    ]
+    evidence_available = evidence_is_sufficient(
+        retrieved,
+        query,
+        threshold_mode,
+        embedding_provider.name if embedding_provider else None,
+    )
 
     citations = [
         CitationResponse(
@@ -478,6 +523,7 @@ def answer_question(
     ]
 
     generation_mode = "extractive"
+    generation_started = time.perf_counter()
     if not evidence_available:
         answer = (
             "当前证据库没有找到足够相关的内容。系统选择拒答，"
@@ -500,18 +546,22 @@ def answer_question(
                 for sentence, citation_number, _ in evidence
             )
             generation_mode = "extractive-fallback"
+            fallback_reasons.append("answer_provider_error")
     else:
         evidence = pick_evidence_sentences(retrieved, query)
         answer = "".join(
             f"{sentence}【{citation_number}】"
             for sentence, citation_number, _ in evidence
         )
+    generation_ms = (time.perf_counter() - generation_started) * 1_000
 
+    verification_started = time.perf_counter()
     verification, citation_coverage = verify_answer(
         answer,
         citations,
         evidence_available=evidence_available,
     )
+    verification_ms = (time.perf_counter() - verification_started) * 1_000
     provider_name = embedding_provider.name if embedding_provider else None
 
     return QueryResponse(
@@ -523,7 +573,12 @@ def answer_question(
             retrieved_chunks=len(retrieved),
             top_score=top_score,
             confidence=(
-                confidence_for(top_score, len(retrieved), threshold_mode)
+                confidence_for(
+                    top_score,
+                    len(retrieved),
+                    threshold_mode,
+                    embedding_provider.name if embedding_provider else None,
+                )
                 if retrieved
                 else "—"
             ),
@@ -532,5 +587,10 @@ def answer_question(
             embedding_provider=provider_name,
             answer_mode=generation_mode,
             citation_coverage=citation_coverage,
+            request_id=request_id,
+            retrieval_ms=retrieval_ms,
+            generation_ms=generation_ms,
+            verification_ms=verification_ms,
+            fallback_reasons=fallback_reasons,
         ),
     )

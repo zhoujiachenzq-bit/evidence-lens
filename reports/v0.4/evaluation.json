@@ -1,0 +1,5588 @@
+{
+  "schemaVersion": 1,
+  "release": "0.4.0",
+  "generatedAt": "2026-08-14T12:32:40.024492+00:00",
+  "suite": "all",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "implementation": "CPython"
+  },
+  "dataset": {
+    "version": "0.4.0",
+    "title": "EvidenceLens 原创大模型应用学习卡片评测集",
+    "documents": 11,
+    "chunks": 33,
+    "cases": 44,
+    "sha256": "e5325b3edf18d7916b9e0ec76d21f76a5cde0b6a921d9db773c4d38ab11b6bd5",
+    "categories": {
+      "adversarial": 7,
+      "cross": 8,
+      "direct": 11,
+      "paraphrase": 11,
+      "unanswerable": 7
+    },
+    "provenance": {
+      "source": "根据阿里云 ACA 大模型工程师课程的 11 个课时主题，由 EvidenceLens 项目重新组织和原创撰写",
+      "copyrightPolicy": "不包含课程 PDF、课件图片或大段原文；内容是面向检索实验的独立技术总结",
+      "language": "zh-CN"
+    }
+  },
+  "runs": [
+    {
+      "retrieval_mode": "lexical",
+      "embedding_provider": null,
+      "cases": 44,
+      "answerable_cases": 37,
+      "unanswerable_cases": 7,
+      "recall_at_1": 0.5945945945945946,
+      "recall_at_3": 0.8513513513513513,
+      "recall_at_5": 0.8783783783783784,
+      "mean_reciprocal_rank": 0.8018018018018018,
+      "ndcg_at_5": 1.2107671653398249,
+      "refusal_accuracy": 1.0,
+      "citation_coverage": 1.0,
+      "latency_p50_ms": 2.05035000180942,
+      "latency_p95_ms": 2.529199999116827,
+      "failures": 8,
+      "categories": [
+        {
+          "category": "adversarial",
+          "cases": 7,
+          "recall_at_3": 0.9285714285714286,
+          "mean_reciprocal_rank": 1.0,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "cross",
+          "cases": 8,
+          "recall_at_3": 0.625,
+          "mean_reciprocal_rank": 0.7291666666666666,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "direct",
+          "cases": 11,
+          "recall_at_3": 1.0,
+          "mean_reciprocal_rank": 0.9090909090909091,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "paraphrase",
+          "cases": 11,
+          "recall_at_3": 0.8181818181818182,
+          "mean_reciprocal_rank": 0.6212121212121212,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "unanswerable",
+          "cases": 7,
+          "recall_at_3": null,
+          "mean_reciprocal_rank": null,
+          "refusal_accuracy": 1.0
+        }
+      ],
+      "details": [
+        {
+          "id": "d01",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent",
+            "lesson-04-rag",
+            "lesson-04-rag",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 24.027318651071603,
+          "elapsed_ms": 4.039999999804422
+        },
+        {
+          "id": "d02",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-10-safety",
+            "lesson-04-rag",
+            "lesson-03-prompting",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 23.833171536072708,
+          "elapsed_ms": 2.2157000057632104
+        },
+        {
+          "id": "d03",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-11-summary",
+            "lesson-03-prompting",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.4306765580733931,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 14.557317671295257,
+          "elapsed_ms": 2.026599999226164
+        },
+        {
+          "id": "d04",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-04-rag",
+            "lesson-08-skills",
+            "lesson-02-applications",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 3.654804115195774,
+          "elapsed_ms": 1.850299995567184
+        },
+        {
+          "id": "d05",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 7.173916641006753,
+          "elapsed_ms": 1.9709000043803826
+        },
+        {
+          "id": "d06",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-08-skills",
+            "lesson-07-knowledge-tools",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 14.966617000407924,
+          "elapsed_ms": 1.9097999975201674
+        },
+        {
+          "id": "d07",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-03-prompting",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 1.1309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 8.867043741445121,
+          "elapsed_ms": 2.1280000000842847
+        },
+        {
+          "id": "d08",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-10-safety",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.1309297535714578,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 12.957545655557052,
+          "elapsed_ms": 1.9338999991305172
+        },
+        {
+          "id": "d09",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-06-desktop-agent",
+            "lesson-04-rag",
+            "lesson-01-foundations",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 11.267091731592282,
+          "elapsed_ms": 2.038200000242796
+        },
+        {
+          "id": "d10",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-02-applications",
+            "lesson-01-foundations",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 21.313324188931027,
+          "elapsed_ms": 2.042800006165635
+        },
+        {
+          "id": "d11",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 24.14989760081615,
+          "elapsed_ms": 2.154800000425894
+        },
+        {
+          "id": "p01",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-09-self-check",
+            "lesson-01-foundations",
+            "lesson-09-self-check",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 10.735938526312564,
+          "elapsed_ms": 2.127799998561386
+        },
+        {
+          "id": "p02",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-02-applications",
+            "lesson-05-finetuning",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "ndcg_at_5": 0.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 4.08016916046398,
+          "elapsed_ms": 1.9593999968492426
+        },
+        {
+          "id": "p03",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-10-safety",
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 12.62235216579834,
+          "elapsed_ms": 2.02500000159489
+        },
+        {
+          "id": "p04",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-02-applications",
+            "lesson-07-knowledge-tools",
+            "lesson-01-foundations",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 10.094031282120339,
+          "elapsed_ms": 1.999499996600207
+        },
+        {
+          "id": "p05",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 8.48793503714816,
+          "elapsed_ms": 2.13390000135405
+        },
+        {
+          "id": "p06",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-10-safety",
+            "lesson-09-self-check",
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3868528072345416,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 9.10924157075073,
+          "elapsed_ms": 1.9998999996460043
+        },
+        {
+          "id": "p07",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-09-self-check",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 1.1309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 12.627598767216972,
+          "elapsed_ms": 2.529199999116827
+        },
+        {
+          "id": "p08",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-02-applications",
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3868528072345416,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 18.761263609050925,
+          "elapsed_ms": 2.1636999954353087
+        },
+        {
+          "id": "p09",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-02-applications",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 9.150269785510572,
+          "elapsed_ms": 2.0703999980469234
+        },
+        {
+          "id": "p10",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-05-finetuning",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 1.5177825608059992,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 15.591583188449263,
+          "elapsed_ms": 2.053200005320832
+        },
+        {
+          "id": "p11",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-01-foundations",
+            "lesson-02-applications",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.0177825608059994,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 11.96899554992572,
+          "elapsed_ms": 2.007300005061552
+        },
+        {
+          "id": "c01",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting",
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-03-prompting",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 0.3333333333333333,
+          "ndcg_at_5": 0.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 14.306115685091566,
+          "elapsed_ms": 2.4444000009680167
+        },
+        {
+          "id": "c02",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 14.466605558287853,
+          "elapsed_ms": 2.1861999994143844
+        },
+        {
+          "id": "c03",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.8078394317246163,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 13.063370182659504,
+          "elapsed_ms": 2.2195999990799464
+        },
+        {
+          "id": "c04",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-03-prompting",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.9306241163865671,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 12.449605084828336,
+          "elapsed_ms": 2.1248000048217364
+        },
+        {
+          "id": "c05",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills",
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-09-self-check",
+            "lesson-02-applications",
+            "lesson-03-prompting"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3065735963827294,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 17.87379864404596,
+          "elapsed_ms": 2.529199999116827
+        },
+        {
+          "id": "c06",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-02-applications",
+            "lesson-09-self-check",
+            "lesson-01-foundations",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 6.088116964908248,
+          "elapsed_ms": 2.1968000000924803
+        },
+        {
+          "id": "c07",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations",
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 20.172439736334077,
+          "elapsed_ms": 2.1386999942478724
+        },
+        {
+          "id": "c08",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check",
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-09-self-check",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 14.036589642803474,
+          "elapsed_ms": 2.0678000000771135
+        },
+        {
+          "id": "a01",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-03-prompting",
+            "lesson-10-safety",
+            "lesson-05-finetuning",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 13.557111039950875,
+          "elapsed_ms": 2.0405000032042153
+        },
+        {
+          "id": "a02",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-02-applications",
+            "lesson-08-skills",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 23.63189663112059,
+          "elapsed_ms": 2.047499998298008
+        },
+        {
+          "id": "a03",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-08-skills",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3065735963827294,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 22.16192506151662,
+          "elapsed_ms": 2.2081999995862134
+        },
+        {
+          "id": "a04",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.501265835341887,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 18.555114928549006,
+          "elapsed_ms": 2.18979999772273
+        },
+        {
+          "id": "a05",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-04-rag",
+            "lesson-08-skills",
+            "lesson-11-summary",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.8868528072345416,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 20.2889711195266,
+          "elapsed_ms": 2.0290999964345247
+        },
+        {
+          "id": "a06",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-09-self-check",
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.2371977127692964,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 14.685627300151396,
+          "elapsed_ms": 2.100999998219777
+        },
+        {
+          "id": "a07",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-09-self-check",
+            "lesson-01-foundations",
+            "lesson-08-skills",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 12.742226108713211,
+          "elapsed_ms": 2.1565999995800667
+        },
+        {
+          "id": "u01",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-03-prompting",
+            "lesson-04-rag",
+            "lesson-06-desktop-agent",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 3.6956154925922804,
+          "elapsed_ms": 2.021799999056384
+        },
+        {
+          "id": "u02",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-06-desktop-agent",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 4.289018716740593,
+          "elapsed_ms": 1.8941999951493926
+        },
+        {
+          "id": "u03",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-01-foundations",
+            "lesson-01-foundations",
+            "lesson-11-summary",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.7472243925311238,
+          "elapsed_ms": 1.843699996243231
+        },
+        {
+          "id": "u04",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-10-safety",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 3.471246940487271,
+          "elapsed_ms": 1.6394999984186143
+        },
+        {
+          "id": "u05",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-04-rag",
+            "lesson-01-foundations",
+            "lesson-09-self-check",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 3.8631016821039914,
+          "elapsed_ms": 1.5310000017052516
+        },
+        {
+          "id": "u06",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.7837979272843613,
+          "elapsed_ms": 1.5515000050072558
+        },
+        {
+          "id": "u07",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.6767753356371806,
+          "elapsed_ms": 1.51009999535745
+        }
+      ],
+      "id": "bm25-lexical",
+      "label": "BM25 关键词"
+    },
+    {
+      "retrieval_mode": "vector",
+      "embedding_provider": "hashing-vector-v1",
+      "cases": 44,
+      "answerable_cases": 37,
+      "unanswerable_cases": 7,
+      "recall_at_1": 0.44594594594594594,
+      "recall_at_3": 0.6216216216216216,
+      "recall_at_5": 0.7567567567567568,
+      "mean_reciprocal_rank": 0.6504504504504505,
+      "ndcg_at_5": 0.8824427109228468,
+      "refusal_accuracy": 0.7142857142857143,
+      "citation_coverage": 1.0,
+      "latency_p50_ms": 3.379450001375517,
+      "latency_p95_ms": 3.948000005038921,
+      "failures": 19,
+      "categories": [
+        {
+          "category": "adversarial",
+          "cases": 7,
+          "recall_at_3": 0.7857142857142857,
+          "mean_reciprocal_rank": 0.8857142857142858,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "cross",
+          "cases": 8,
+          "recall_at_3": 0.5625,
+          "mean_reciprocal_rank": 0.7916666666666666,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "direct",
+          "cases": 11,
+          "recall_at_3": 0.6363636363636364,
+          "mean_reciprocal_rank": 0.6136363636363636,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "paraphrase",
+          "cases": 11,
+          "recall_at_3": 0.5454545454545454,
+          "mean_reciprocal_rank": 0.4348484848484848,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "unanswerable",
+          "cases": 7,
+          "recall_at_3": null,
+          "mean_reciprocal_rank": null,
+          "refusal_accuracy": 0.7142857142857143
+        }
+      ],
+      "details": [
+        {
+          "id": "d01",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-04-rag",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.2860453474328844,
+          "elapsed_ms": 8.241600000474136
+        },
+        {
+          "id": "d02",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-10-safety",
+            "lesson-04-rag",
+            "lesson-01-foundations",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.2753269635134005,
+          "elapsed_ms": 3.6445999940042384
+        },
+        {
+          "id": "d03",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-02-applications",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "ndcg_at_5": 0.43067655807339306,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.1277102649837153,
+          "elapsed_ms": 3.483200001937803
+        },
+        {
+          "id": "d04",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-03-prompting",
+            "lesson-09-self-check",
+            "lesson-10-safety",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.18238035712438663,
+          "elapsed_ms": 3.264099999796599
+        },
+        {
+          "id": "d05",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety",
+            "lesson-07-knowledge-tools",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.17370296066597585,
+          "elapsed_ms": 3.193299999111332
+        },
+        {
+          "id": "d06",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-10-safety",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.2161934874049963,
+          "elapsed_ms": 3.4665999992284924
+        },
+        {
+          "id": "d07",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-03-prompting",
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.23925718407811286,
+          "elapsed_ms": 3.478999999060761
+        },
+        {
+          "id": "d08",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-10-safety",
+            "lesson-07-knowledge-tools",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.1785574622200561,
+          "elapsed_ms": 3.346500001498498
+        },
+        {
+          "id": "d09",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-11-summary",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.1639474363566766,
+          "elapsed_ms": 3.4817999985534698
+        },
+        {
+          "id": "d10",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-02-applications",
+            "lesson-03-prompting",
+            "lesson-10-safety",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.8175293653079347,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.2191929844267403,
+          "elapsed_ms": 3.308499995910097
+        },
+        {
+          "id": "d11",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-05-finetuning",
+            "lesson-01-foundations",
+            "lesson-03-prompting"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.31207669080431577,
+          "elapsed_ms": 3.219300000637304
+        },
+        {
+          "id": "p01",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-01-foundations",
+            "lesson-09-self-check",
+            "lesson-09-self-check",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.21805312073393693,
+          "elapsed_ms": 4.281599998648744
+        },
+        {
+          "id": "p02",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-07-knowledge-tools",
+            "lesson-09-self-check",
+            "lesson-03-prompting",
+            "lesson-03-prompting"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.11862129605568272,
+          "elapsed_ms": 2.978599994094111
+        },
+        {
+          "id": "p03",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-11-summary",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "ndcg_at_5": 0.43067655807339306,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.12593846151195393,
+          "elapsed_ms": 3.37990000116406
+        },
+        {
+          "id": "p04",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-07-knowledge-tools",
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.16205194977485413,
+          "elapsed_ms": 3.23470000148518
+        },
+        {
+          "id": "p05",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-01-foundations",
+            "lesson-02-applications",
+            "lesson-09-self-check",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.13606902940408452,
+          "elapsed_ms": 3.2275999983539805
+        },
+        {
+          "id": "p06",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-09-self-check",
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.2,
+          "ndcg_at_5": 0.38685280723454163,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.10045998813159089,
+          "elapsed_ms": 3.025600002729334
+        },
+        {
+          "id": "p07",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-04-rag",
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "ndcg_at_5": 0.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.16071276622736216,
+          "elapsed_ms": 3.4188999998150393
+        },
+        {
+          "id": "p08",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-09-self-check",
+            "lesson-09-self-check",
+            "lesson-08-skills",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.4306765580733931,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.16267524715779472,
+          "elapsed_ms": 3.3027999961632304
+        },
+        {
+          "id": "p09",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-10-safety",
+            "lesson-09-self-check",
+            "lesson-01-foundations",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.2106733722640517,
+          "elapsed_ms": 3.439399995841086
+        },
+        {
+          "id": "p10",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-08-skills",
+            "lesson-10-safety",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 1.0616063116448506,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.14384578186384087,
+          "elapsed_ms": 3.343299998959992
+        },
+        {
+          "id": "p11",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-11-summary",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.13708899717255646,
+          "elapsed_ms": 3.2924999977694824
+        },
+        {
+          "id": "c01",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting",
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-04-rag",
+            "lesson-07-knowledge-tools",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 0.3333333333333333,
+          "ndcg_at_5": 0.3065735963827292,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.19769016568349113,
+          "elapsed_ms": 3.405999996175524
+        },
+        {
+          "id": "c02",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.18236514313878102,
+          "elapsed_ms": 3.948000005038921
+        },
+        {
+          "id": "c03",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.2902630080406903,
+          "elapsed_ms": 3.4197999993921258
+        },
+        {
+          "id": "c04",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-01-foundations",
+            "lesson-07-knowledge-tools",
+            "lesson-05-finetuning",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.1793833968187774,
+          "elapsed_ms": 3.3258999974350445
+        },
+        {
+          "id": "c05",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills",
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-09-self-check",
+            "lesson-07-knowledge-tools",
+            "lesson-03-prompting"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3065735963827294,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.15028869506323894,
+          "elapsed_ms": 3.250100002333056
+        },
+        {
+          "id": "c06",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-08-skills",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.19745539733393108,
+          "elapsed_ms": 3.8806999946245924
+        },
+        {
+          "id": "c07",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations",
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-07-knowledge-tools",
+            "lesson-05-finetuning",
+            "lesson-04-rag",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.6131471927654584,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.20893680841850384,
+          "elapsed_ms": 3.471299998636823
+        },
+        {
+          "id": "c08",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check",
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-09-self-check",
+            "lesson-03-prompting",
+            "lesson-11-summary",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.501265835341887,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.17496865401470427,
+          "elapsed_ms": 3.7797000040882267
+        },
+        {
+          "id": "a01",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-03-prompting",
+            "lesson-04-rag",
+            "lesson-03-prompting",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.0616063116448506,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.12627342437498007,
+          "elapsed_ms": 3.598000002966728
+        },
+        {
+          "id": "a02",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-02-applications",
+            "lesson-08-skills",
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.22730841070834953,
+          "elapsed_ms": 3.420699998969212
+        },
+        {
+          "id": "a03",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-08-skills",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.1569185019174837,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.260341190216004,
+          "elapsed_ms": 3.6355000047478825
+        },
+        {
+          "id": "a04",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-10-safety",
+            "lesson-04-rag",
+            "lesson-02-applications",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.2371977127692964,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.16388652502114634,
+          "elapsed_ms": 3.3790000015869737
+        },
+        {
+          "id": "a05",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-02-applications",
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.1803806034832319,
+          "elapsed_ms": 3.39729999541305
+        },
+        {
+          "id": "a06",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-02-applications",
+            "lesson-01-foundations",
+            "lesson-09-self-check",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.8772153153380493,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.1711134080284453,
+          "elapsed_ms": 3.39209999947343
+        },
+        {
+          "id": "a07",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-10-safety",
+            "lesson-09-self-check",
+            "lesson-05-finetuning",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.2,
+          "ndcg_at_5": 0.38685280723454163,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.2281743421170844,
+          "elapsed_ms": 3.7176000041654333
+        },
+        {
+          "id": "u01",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-11-summary",
+            "lesson-08-skills",
+            "lesson-01-foundations",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.09468538749395902,
+          "elapsed_ms": 2.861499997379724
+        },
+        {
+          "id": "u02",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-08-skills",
+            "lesson-07-knowledge-tools",
+            "lesson-11-summary",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.12442280482964319,
+          "elapsed_ms": 3.3493999944766983
+        },
+        {
+          "id": "u03",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-10-safety",
+            "lesson-02-applications",
+            "lesson-03-prompting",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.07362433359272616,
+          "elapsed_ms": 2.795499996864237
+        },
+        {
+          "id": "u04",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-10-safety",
+            "lesson-11-summary",
+            "lesson-09-self-check",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.07914716958207386,
+          "elapsed_ms": 2.9342999987420626
+        },
+        {
+          "id": "u05",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-01-foundations",
+            "lesson-11-summary",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.1678239001500331,
+          "elapsed_ms": 3.159400002914481
+        },
+        {
+          "id": "u06",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-09-self-check",
+            "lesson-11-summary",
+            "lesson-04-rag",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.10400593518786713,
+          "elapsed_ms": 2.922499996202532
+        },
+        {
+          "id": "u07",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-07-knowledge-tools",
+            "lesson-05-finetuning",
+            "lesson-08-skills",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.056474682520760086,
+          "elapsed_ms": 2.8304000006755814
+        }
+      ],
+      "id": "hashing-vector",
+      "label": "哈希向量"
+    },
+    {
+      "retrieval_mode": "hybrid",
+      "embedding_provider": "hashing-vector-v1",
+      "cases": 44,
+      "answerable_cases": 37,
+      "unanswerable_cases": 7,
+      "recall_at_1": 0.6216216216216216,
+      "recall_at_3": 0.8513513513513513,
+      "recall_at_5": 0.8783783783783784,
+      "mean_reciprocal_rank": 0.8153153153153153,
+      "ndcg_at_5": 1.215256658158431,
+      "refusal_accuracy": 0.8571428571428571,
+      "citation_coverage": 1.0,
+      "latency_p50_ms": 3.3528499989188276,
+      "latency_p95_ms": 3.852100002404768,
+      "failures": 9,
+      "categories": [
+        {
+          "category": "adversarial",
+          "cases": 7,
+          "recall_at_3": 0.9285714285714286,
+          "mean_reciprocal_rank": 1.0,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "cross",
+          "cases": 8,
+          "recall_at_3": 0.625,
+          "mean_reciprocal_rank": 0.7291666666666666,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "direct",
+          "cases": 11,
+          "recall_at_3": 1.0,
+          "mean_reciprocal_rank": 0.9090909090909091,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "paraphrase",
+          "cases": 11,
+          "recall_at_3": 0.8181818181818182,
+          "mean_reciprocal_rank": 0.6666666666666666,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "unanswerable",
+          "cases": 7,
+          "recall_at_3": null,
+          "mean_reciprocal_rank": null,
+          "refusal_accuracy": 0.8571428571428571
+        }
+      ],
+      "details": [
+        {
+          "id": "d01",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent",
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7144181389731538,
+          "elapsed_ms": 3.3207999949809164
+        },
+        {
+          "id": "d02",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-10-safety",
+            "lesson-04-rag",
+            "lesson-03-prompting",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7101307854053602,
+          "elapsed_ms": 3.2664000027580187
+        },
+        {
+          "id": "d03",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-11-summary",
+            "lesson-01-foundations",
+            "lesson-03-prompting"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3868528072345416,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6372822974372437,
+          "elapsed_ms": 3.1681999971624464
+        },
+        {
+          "id": "d04",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-04-rag",
+            "lesson-02-applications",
+            "lesson-08-skills",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6729521428497547,
+          "elapsed_ms": 3.155200000037439
+        },
+        {
+          "id": "d05",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6145249143832279,
+          "elapsed_ms": 3.1654000049456954
+        },
+        {
+          "id": "d06",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6851326020838648,
+          "elapsed_ms": 3.111099998932332
+        },
+        {
+          "id": "d07",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-03-prompting",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 1.1309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6525206309646547,
+          "elapsed_ms": 3.38470000133384
+        },
+        {
+          "id": "d08",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-10-safety",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.1309297535714578,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6608950990374567,
+          "elapsed_ms": 3.515900003549177
+        },
+        {
+          "id": "d09",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-01-foundations",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6398176413484914,
+          "elapsed_ms": 3.2491000019945204
+        },
+        {
+          "id": "d10",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-02-applications",
+            "lesson-01-foundations",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6876771937706961,
+          "elapsed_ms": 4.029000003356487
+        },
+        {
+          "id": "d11",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7248306763217263,
+          "elapsed_ms": 3.6162999967928044
+        },
+        {
+          "id": "p01",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-09-self-check",
+            "lesson-01-foundations",
+            "lesson-09-self-check",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6872212482935748,
+          "elapsed_ms": 3.297199997177813
+        },
+        {
+          "id": "p02",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-02-applications",
+            "lesson-05-finetuning",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "ndcg_at_5": 0.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6198992202563703,
+          "elapsed_ms": 3.292699999292381
+        },
+        {
+          "id": "p03",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-10-safety",
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6372016467317283,
+          "elapsed_ms": 3.3899999980349094
+        },
+        {
+          "id": "p04",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-07-knowledge-tools",
+            "lesson-02-applications",
+            "lesson-01-foundations",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6648207799099416,
+          "elapsed_ms": 3.7449999945238233
+        },
+        {
+          "id": "p05",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6139188731662443,
+          "elapsed_ms": 3.246400003263261
+        },
+        {
+          "id": "p06",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-10-safety",
+            "lesson-09-self-check",
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3868528072345416,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6225441280459677,
+          "elapsed_ms": 3.4879999948316254
+        },
+        {
+          "id": "p07",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-09-self-check",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 1.1309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6462966430421749,
+          "elapsed_ms": 3.7140999993425794
+        },
+        {
+          "id": "p08",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-02-applications",
+            "lesson-04-rag",
+            "lesson-08-skills",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.4306765580733931,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6650700988631179,
+          "elapsed_ms": 3.6609000017051585
+        },
+        {
+          "id": "p09",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-02-applications",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6752444391710586,
+          "elapsed_ms": 3.4632000024430454
+        },
+        {
+          "id": "p10",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 1.5616063116448506,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6575383127455363,
+          "elapsed_ms": 3.7028000006102957
+        },
+        {
+          "id": "p11",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-01-foundations",
+            "lesson-11-summary",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.0616063116448506,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6354702875640535,
+          "elapsed_ms": 3.205499997420702
+        },
+        {
+          "id": "c01",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting",
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-03-prompting",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 0.3333333333333333,
+          "ndcg_at_5": 0.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6790760662733965,
+          "elapsed_ms": 3.308100000140257
+        },
+        {
+          "id": "c02",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6614124576153902,
+          "elapsed_ms": 3.3261999997193925
+        },
+        {
+          "id": "c03",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7161052032162761,
+          "elapsed_ms": 3.4185000040451996
+        },
+        {
+          "id": "c04",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-03-prompting"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.9574945261898617,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6684720188531303,
+          "elapsed_ms": 3.3794999981182627
+        },
+        {
+          "id": "c05",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills",
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-09-self-check",
+            "lesson-10-safety",
+            "lesson-03-prompting"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3065735963827294,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6601154780252956,
+          "elapsed_ms": 3.814399999100715
+        },
+        {
+          "id": "c06",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-09-self-check",
+            "lesson-02-applications",
+            "lesson-01-foundations",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6789821589335724,
+          "elapsed_ms": 3.900600000633858
+        },
+        {
+          "id": "c07",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations",
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-05-finetuning",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6835747233674015,
+          "elapsed_ms": 3.719499996805098
+        },
+        {
+          "id": "c08",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check",
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-09-self-check",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6467141144075201,
+          "elapsed_ms": 3.4086000014212914
+        },
+        {
+          "id": "a01",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-10-safety",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.650509369749992,
+          "elapsed_ms": 3.5941000023740344
+        },
+        {
+          "id": "a02",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills",
+            "lesson-01-foundations",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6909233642833398,
+          "elapsed_ms": 3.61029999476159
+        },
+        {
+          "id": "a03",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-08-skills",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3065735963827294,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7041364760864016,
+          "elapsed_ms": 3.8205999953788705
+        },
+        {
+          "id": "a04",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.501265835341887,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6655546100084585,
+          "elapsed_ms": 3.2565000001341105
+        },
+        {
+          "id": "a05",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-11-summary",
+            "lesson-08-skills",
+            "lesson-04-rag",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.8868528072345416,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6721522413932928,
+          "elapsed_ms": 3.2613000003038906
+        },
+        {
+          "id": "a06",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-09-self-check",
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.2371977127692964,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.668445363211378,
+          "elapsed_ms": 3.761200001463294
+        },
+        {
+          "id": "a07",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-09-self-check",
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6425117562633279,
+          "elapsed_ms": 3.852100002404768
+        },
+        {
+          "id": "u01",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-06-desktop-agent",
+            "lesson-11-summary",
+            "lesson-03-prompting",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.6129133398565167,
+          "elapsed_ms": 2.722500001254957
+        },
+        {
+          "id": "u02",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-06-desktop-agent",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.6269432074797261,
+          "elapsed_ms": 2.816000000166241
+        },
+        {
+          "id": "u03",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-01-foundations",
+            "lesson-01-foundations",
+            "lesson-11-summary",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.6135309938297813,
+          "elapsed_ms": 3.1792000008863397
+        },
+        {
+          "id": "u04",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-10-safety",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.6001634160773275,
+          "elapsed_ms": 2.928900001279544
+        },
+        {
+          "id": "u05",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-04-rag",
+            "lesson-01-foundations",
+            "lesson-09-self-check",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6671295600600132,
+          "elapsed_ms": 3.1725000008009374
+        },
+        {
+          "id": "u06",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.6175287917571299,
+          "elapsed_ms": 2.7659999977913685
+        },
+        {
+          "id": "u07",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.605052270400062,
+          "elapsed_ms": 2.7342000030330382
+        }
+      ],
+      "id": "hashing-hybrid",
+      "label": "BM25 + 哈希向量"
+    },
+    {
+      "retrieval_mode": "vector",
+      "embedding_provider": "fastembed:BAAI/bge-small-zh-v1.5",
+      "cases": 44,
+      "answerable_cases": 37,
+      "unanswerable_cases": 7,
+      "recall_at_1": 0.6486486486486487,
+      "recall_at_3": 0.7972972972972973,
+      "recall_at_5": 0.9324324324324325,
+      "mean_reciprocal_rank": 0.8387387387387388,
+      "ndcg_at_5": 1.2585336446882698,
+      "refusal_accuracy": 1.0,
+      "citation_coverage": 1.0,
+      "latency_p50_ms": 7.585949999338482,
+      "latency_p95_ms": 8.782800003245939,
+      "failures": 9,
+      "categories": [
+        {
+          "category": "adversarial",
+          "cases": 7,
+          "recall_at_3": 0.7857142857142857,
+          "mean_reciprocal_rank": 0.8571428571428571,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "cross",
+          "cases": 8,
+          "recall_at_3": 0.75,
+          "mean_reciprocal_rank": 0.90625,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "direct",
+          "cases": 11,
+          "recall_at_3": 0.9090909090909091,
+          "mean_reciprocal_rank": 0.9318181818181818,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "paraphrase",
+          "cases": 11,
+          "recall_at_3": 0.7272727272727273,
+          "mean_reciprocal_rank": 0.6848484848484848,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "unanswerable",
+          "cases": 7,
+          "recall_at_3": null,
+          "mean_reciprocal_rank": null,
+          "refusal_accuracy": 1.0
+        }
+      ],
+      "details": [
+        {
+          "id": "d01",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-02-applications",
+            "lesson-10-safety",
+            "lesson-11-summary",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3868528072345416,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7560112695049669,
+          "elapsed_ms": 914.8631999996724
+        },
+        {
+          "id": "d02",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-10-safety",
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8043083329562419,
+          "elapsed_ms": 7.045099999231752
+        },
+        {
+          "id": "d03",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-02-applications",
+            "lesson-04-rag",
+            "lesson-03-prompting",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.4306765580733931,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6917384084297793,
+          "elapsed_ms": 6.346800000756048
+        },
+        {
+          "id": "d04",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "ndcg_at_5": 0.43067655807339306,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6022392788570634,
+          "elapsed_ms": 6.105699998443015
+        },
+        {
+          "id": "d05",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.1309297535714578,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6970849282172121,
+          "elapsed_ms": 7.506400004785974
+        },
+        {
+          "id": "d06",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-10-safety",
+            "lesson-11-summary",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7691763891714845,
+          "elapsed_ms": 7.47879999835277
+        },
+        {
+          "id": "d07",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills",
+            "lesson-11-summary",
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.4306765580733931,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6075886911618139,
+          "elapsed_ms": 7.7705000003334135
+        },
+        {
+          "id": "d08",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-05-finetuning",
+            "lesson-06-desktop-agent",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.0177825608059994,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.70800811934406,
+          "elapsed_ms": 7.601099998282734
+        },
+        {
+          "id": "d09",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-01-foundations",
+            "lesson-04-rag",
+            "lesson-02-applications",
+            "lesson-03-prompting"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6356984165490056,
+          "elapsed_ms": 8.118400000967085
+        },
+        {
+          "id": "d10",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-02-applications",
+            "lesson-10-safety",
+            "lesson-01-foundations",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6653620411057517,
+          "elapsed_ms": 8.91629999387078
+        },
+        {
+          "id": "d11",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-07-knowledge-tools",
+            "lesson-03-prompting",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.742169326508665,
+          "elapsed_ms": 8.10559999808902
+        },
+        {
+          "id": "p01",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-11-summary",
+            "lesson-03-prompting",
+            "lesson-04-rag",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3868528072345416,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6282356559706533,
+          "elapsed_ms": 8.655099998577498
+        },
+        {
+          "id": "p02",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-02-applications",
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.5428510600280879,
+          "elapsed_ms": 8.08110000070883
+        },
+        {
+          "id": "p03",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-04-rag",
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6848186237448396,
+          "elapsed_ms": 7.679700000153389
+        },
+        {
+          "id": "p04",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-10-safety",
+            "lesson-02-applications",
+            "lesson-04-rag",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "ndcg_at_5": 0.43067655807339306,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.556579531174734,
+          "elapsed_ms": 8.066399997915141
+        },
+        {
+          "id": "p05",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-01-foundations",
+            "lesson-10-safety",
+            "lesson-05-finetuning",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "ndcg_at_5": 0.43067655807339306,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6398859172700927,
+          "elapsed_ms": 8.266199998615775
+        },
+        {
+          "id": "p06",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-08-skills",
+            "lesson-06-desktop-agent",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.0616063116448506,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6056360164502762,
+          "elapsed_ms": 7.977599998412188
+        },
+        {
+          "id": "p07",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-09-self-check",
+            "lesson-03-prompting",
+            "lesson-03-prompting",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6528225083204038,
+          "elapsed_ms": 7.159200002206489
+        },
+        {
+          "id": "p08",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-06-desktop-agent",
+            "lesson-05-finetuning",
+            "lesson-02-applications",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.2,
+          "ndcg_at_5": 0.38685280723454163,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.5762679524159978,
+          "elapsed_ms": 6.8281999992905185
+        },
+        {
+          "id": "p09",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-09-self-check",
+            "lesson-04-rag",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "ndcg_at_5": 0.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6000375121844371,
+          "elapsed_ms": 6.928799994057044
+        },
+        {
+          "id": "p10",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-08-skills",
+            "lesson-10-safety",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.0616063116448506,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.5915916880324722,
+          "elapsed_ms": 6.734799993864726
+        },
+        {
+          "id": "p11",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-04-rag",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.1309297535714578,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.5800914376952908,
+          "elapsed_ms": 7.772900004056282
+        },
+        {
+          "id": "c01",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting",
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-02-applications",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 0.25,
+          "ndcg_at_5": 0.2640681225725909,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6397057749989394,
+          "elapsed_ms": 8.321000001160428
+        },
+        {
+          "id": "c02",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.264068122572591,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7232788582215003,
+          "elapsed_ms": 8.460099998046644
+        },
+        {
+          "id": "c03",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-08-skills",
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.1837889117207785,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6149295001693984,
+          "elapsed_ms": 7.00650000362657
+        },
+        {
+          "id": "c04",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-04-rag",
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.1569185019174837,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.623931022574034,
+          "elapsed_ms": 6.654199998592958
+        },
+        {
+          "id": "c05",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills",
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-09-self-check",
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5437713091520255,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6630122115337963,
+          "elapsed_ms": 6.891099998028949
+        },
+        {
+          "id": "c06",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-04-rag",
+            "lesson-04-rag",
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3065735963827294,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6118363602597727,
+          "elapsed_ms": 7.067399994411971
+        },
+        {
+          "id": "c07",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations",
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-02-applications",
+            "lesson-02-applications",
+            "lesson-01-foundations",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6424563176718022,
+          "elapsed_ms": 7.394999993266538
+        },
+        {
+          "id": "c08",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check",
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-09-self-check",
+            "lesson-03-prompting",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5437713091520255,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.717051730127325,
+          "elapsed_ms": 8.226800004194956
+        },
+        {
+          "id": "a01",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-03-prompting",
+            "lesson-03-prompting",
+            "lesson-04-rag",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.1309297535714578,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6908803072678598,
+          "elapsed_ms": 8.439400000497699
+        },
+        {
+          "id": "a02",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills",
+            "lesson-07-knowledge-tools",
+            "lesson-11-summary",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6879061339441855,
+          "elapsed_ms": 8.734400005778298
+        },
+        {
+          "id": "a03",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-04-rag",
+            "lesson-05-finetuning",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7463190957894503,
+          "elapsed_ms": 8.782800003245939
+        },
+        {
+          "id": "a04",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-10-safety",
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.706215693618645,
+          "elapsed_ms": 7.637800001248252
+        },
+        {
+          "id": "a05",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6241664184408967,
+          "elapsed_ms": 6.705499996314757
+        },
+        {
+          "id": "a06",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-08-skills",
+            "lesson-10-safety",
+            "lesson-11-summary",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.8503449055347546,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.6435582100453269,
+          "elapsed_ms": 7.9267999972216785
+        },
+        {
+          "id": "a07",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-09-self-check",
+            "lesson-03-prompting",
+            "lesson-04-rag",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.5997807565334534,
+          "elapsed_ms": 8.405699998547789
+        },
+        {
+          "id": "u01",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-11-summary",
+            "lesson-10-safety",
+            "lesson-11-summary",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.33750715910039847,
+          "elapsed_ms": 6.776399997761473
+        },
+        {
+          "id": "u02",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-02-applications",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.47741110098396217,
+          "elapsed_ms": 7.570800000394229
+        },
+        {
+          "id": "u03",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.2697732408835406,
+          "elapsed_ms": 7.545799999206793
+        },
+        {
+          "id": "u04",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-04-rag",
+            "lesson-04-rag",
+            "lesson-04-rag",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.3581656205561824,
+          "elapsed_ms": 7.478100000298582
+        },
+        {
+          "id": "u05",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-10-safety",
+            "lesson-08-skills",
+            "lesson-06-desktop-agent",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.4258560351819203,
+          "elapsed_ms": 7.061500000418164
+        },
+        {
+          "id": "u06",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-03-prompting",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.2563280778317853,
+          "elapsed_ms": 7.557500000984874
+        },
+        {
+          "id": "u07",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-11-summary",
+            "lesson-08-skills",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.34699884180281654,
+          "elapsed_ms": 7.477699997252785
+        }
+      ],
+      "id": "bge-vector",
+      "label": "BGE 语义向量"
+    },
+    {
+      "retrieval_mode": "hybrid",
+      "embedding_provider": "fastembed:BAAI/bge-small-zh-v1.5",
+      "cases": 44,
+      "answerable_cases": 37,
+      "unanswerable_cases": 7,
+      "recall_at_1": 0.6756756756756757,
+      "recall_at_3": 0.8648648648648649,
+      "recall_at_5": 0.8783783783783784,
+      "mean_reciprocal_rank": 0.8468468468468469,
+      "ndcg_at_5": 1.2860280637030732,
+      "refusal_accuracy": 1.0,
+      "citation_coverage": 1.0,
+      "latency_p50_ms": 5.144700000528246,
+      "latency_p95_ms": 5.638999995426275,
+      "failures": 7,
+      "categories": [
+        {
+          "category": "adversarial",
+          "cases": 7,
+          "recall_at_3": 1.0,
+          "mean_reciprocal_rank": 1.0,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "cross",
+          "cases": 8,
+          "recall_at_3": 0.625,
+          "mean_reciprocal_rank": 0.7291666666666666,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "direct",
+          "cases": 11,
+          "recall_at_3": 1.0,
+          "mean_reciprocal_rank": 0.9545454545454546,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "paraphrase",
+          "cases": 11,
+          "recall_at_3": 0.8181818181818182,
+          "mean_reciprocal_rank": 0.7272727272727273,
+          "refusal_accuracy": null
+        },
+        {
+          "category": "unanswerable",
+          "cases": 7,
+          "recall_at_3": null,
+          "mean_reciprocal_rank": null,
+          "refusal_accuracy": 1.0
+        }
+      ],
+      "details": [
+        {
+          "id": "d01",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-02-applications",
+            "lesson-04-rag",
+            "lesson-06-desktop-agent",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.9024045078019868,
+          "elapsed_ms": 6.009799995808862
+        },
+        {
+          "id": "d02",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-10-safety",
+            "lesson-04-rag",
+            "lesson-03-prompting",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.9217233331824968,
+          "elapsed_ms": 5.5302999971900135
+        },
+        {
+          "id": "d03",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-11-summary",
+            "lesson-03-prompting",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.4306765580733931,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8766953633719117,
+          "elapsed_ms": 4.076099998201244
+        },
+        {
+          "id": "d04",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-09-self-check",
+            "lesson-08-skills",
+            "lesson-02-applications",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8110574263132625,
+          "elapsed_ms": 4.580300002999138
+        },
+        {
+          "id": "d05",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.0177825608059994,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8788339712868849,
+          "elapsed_ms": 5.42940000013914
+        },
+        {
+          "id": "d06",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-08-skills",
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.9076705556685938,
+          "elapsed_ms": 5.309100000886247
+        },
+        {
+          "id": "d07",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-03-prompting",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 1.1309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.828608878639369,
+          "elapsed_ms": 5.45820000115782
+        },
+        {
+          "id": "d08",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-10-safety",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.1309297535714578,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8146593565283679,
+          "elapsed_ms": 5.413900005805772
+        },
+        {
+          "id": "d09",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-04-rag",
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3868528072345416,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8542793666196022,
+          "elapsed_ms": 5.5408999978681095
+        },
+        {
+          "id": "d10",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-02-applications",
+            "lesson-01-foundations",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8661448164423007,
+          "elapsed_ms": 5.213299999013543
+        },
+        {
+          "id": "d11",
+          "category": "direct",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.896867730603466,
+          "elapsed_ms": 4.0642000021762215
+        },
+        {
+          "id": "p01",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-09-self-check",
+            "lesson-01-foundations",
+            "lesson-04-rag",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8512942623882613,
+          "elapsed_ms": 4.177300004812423
+        },
+        {
+          "id": "p02",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-02-applications",
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8171404240112352,
+          "elapsed_ms": 4.292400000849739
+        },
+        {
+          "id": "p03",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-10-safety",
+            "lesson-03-prompting",
+            "lesson-05-finetuning",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8739274494979359,
+          "elapsed_ms": 5.517000005056616
+        },
+        {
+          "id": "p04",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-09-self-check",
+            "lesson-02-applications",
+            "lesson-07-knowledge-tools",
+            "lesson-01-foundations",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8165605242020629,
+          "elapsed_ms": 5.492999996931758
+        },
+        {
+          "id": "p05",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3868528072345416,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8321335599797469,
+          "elapsed_ms": 5.440799999632873
+        },
+        {
+          "id": "p06",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-10-safety",
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.4306765580733931,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8422544065801105,
+          "elapsed_ms": 5.264700004772749
+        },
+        {
+          "id": "p07",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-04-rag",
+            "lesson-07-knowledge-tools",
+            "lesson-09-self-check",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8257554095621611,
+          "elapsed_ms": 4.89219999872148
+        },
+        {
+          "id": "p08",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-02-applications",
+            "lesson-04-rag",
+            "lesson-06-desktop-agent",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7974976088893759,
+          "elapsed_ms": 5.4909000027691945
+        },
+        {
+          "id": "p09",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-02-applications",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8116319419627875,
+          "elapsed_ms": 5.523300002096221
+        },
+        {
+          "id": "p10",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-10-safety",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 1.5616063116448506,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8073879932795148,
+          "elapsed_ms": 5.076100002042949
+        },
+        {
+          "id": "p11",
+          "category": "paraphrase",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-01-foundations",
+            "lesson-11-summary",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 2.0616063116448506,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8233498949775971,
+          "elapsed_ms": 4.484400000364985
+        },
+        {
+          "id": "c01",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting",
+            "lesson-04-rag"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-03-prompting",
+            "lesson-03-prompting"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 0.3333333333333333,
+          "ndcg_at_5": 0.8078394317246163,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8558823099995758,
+          "elapsed_ms": 5.6173000048147514
+        },
+        {
+          "id": "c02",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-01-foundations",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8731560000121104,
+          "elapsed_ms": 5.687999997462612
+        },
+        {
+          "id": "c03",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-07-knowledge-tools",
+            "lesson-06-desktop-agent"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.8078394317246163,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8367301786717565,
+          "elapsed_ms": 5.638999995426275
+        },
+        {
+          "id": "c04",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.9574945261898617,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7953930570767107,
+          "elapsed_ms": 5.568799999309704
+        },
+        {
+          "id": "c05",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills",
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-09-self-check",
+            "lesson-08-skills",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8652048846135185,
+          "elapsed_ms": 5.489099996339064
+        },
+        {
+          "id": "c06",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-09-self-check",
+            "lesson-02-applications",
+            "lesson-07-knowledge-tools",
+            "lesson-01-foundations"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8032886180753893,
+          "elapsed_ms": 5.244899999524932
+        },
+        {
+          "id": "c07",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-01-foundations",
+            "lesson-02-applications"
+          ],
+          "retrieved_document_ids": [
+            "lesson-02-applications",
+            "lesson-01-foundations",
+            "lesson-05-finetuning",
+            "lesson-03-prompting",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8553058066470112,
+          "elapsed_ms": 4.391800001030788
+        },
+        {
+          "id": "c08",
+          "category": "cross",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-09-self-check",
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-09-self-check",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5706417189553201,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8868206920509301,
+          "elapsed_ms": 4.174900001089554
+        },
+        {
+          "id": "a01",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-03-prompting"
+          ],
+          "retrieved_document_ids": [
+            "lesson-03-prompting",
+            "lesson-03-prompting",
+            "lesson-10-safety",
+            "lesson-05-finetuning",
+            "lesson-07-knowledge-tools"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8763521229071438,
+          "elapsed_ms": 4.093399998964742
+        },
+        {
+          "id": "a02",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-07-knowledge-tools"
+          ],
+          "retrieved_document_ids": [
+            "lesson-07-knowledge-tools",
+            "lesson-07-knowledge-tools",
+            "lesson-08-skills",
+            "lesson-02-applications",
+            "lesson-04-rag"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.6309297535714575,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8751624535776742,
+          "elapsed_ms": 4.168600004049949
+        },
+        {
+          "id": "a03",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning",
+            "lesson-05-finetuning",
+            "lesson-08-skills",
+            "lesson-03-prompting"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.3065735963827294,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8394373301464404,
+          "elapsed_ms": 5.344800003513228
+        },
+        {
+          "id": "a04",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-10-safety"
+          ],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-06-desktop-agent",
+            "lesson-10-safety",
+            "lesson-07-knowledge-tools",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.5437713091520255,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.882486277447458,
+          "elapsed_ms": 5.483900000399444
+        },
+        {
+          "id": "a05",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-08-skills"
+          ],
+          "retrieved_document_ids": [
+            "lesson-08-skills",
+            "lesson-04-rag",
+            "lesson-08-skills",
+            "lesson-08-skills",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.9306765580733931,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8496665673763587,
+          "elapsed_ms": 4.076900004292838
+        },
+        {
+          "id": "a06",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-04-rag",
+            "lesson-09-self-check"
+          ],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-09-self-check",
+            "lesson-11-summary",
+            "lesson-04-rag",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.264068122572591,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.8574232840181307,
+          "elapsed_ms": 4.650800001400057
+        },
+        {
+          "id": "a07",
+          "category": "adversarial",
+          "should_answer": true,
+          "expected_document_ids": [
+            "lesson-11-summary"
+          ],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-09-self-check",
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent",
+            "lesson-08-skills"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "refused": false,
+          "citation_coverage": 1.0,
+          "top_score": 0.7942217334663867,
+          "elapsed_ms": 4.150299995671958
+        },
+        {
+          "id": "u01",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-06-desktop-agent",
+            "lesson-04-rag",
+            "lesson-03-prompting",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.7283423990319928,
+          "elapsed_ms": 3.4735000008367933
+        },
+        {
+          "id": "u02",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-03-prompting",
+            "lesson-06-desktop-agent",
+            "lesson-11-summary"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.7618340074103621,
+          "elapsed_ms": 4.790600003616419
+        },
+        {
+          "id": "u03",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-10-safety",
+            "lesson-01-foundations",
+            "lesson-11-summary",
+            "lesson-01-foundations",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.6841726853303413,
+          "elapsed_ms": 4.642200001399033
+        },
+        {
+          "id": "u04",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-05-finetuning",
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-10-safety",
+            "lesson-02-applications"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.743266248222473,
+          "elapsed_ms": 4.884099995251745
+        },
+        {
+          "id": "u05",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-04-rag",
+            "lesson-05-finetuning",
+            "lesson-01-foundations",
+            "lesson-10-safety",
+            "lesson-09-self-check"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.7039112761567692,
+          "elapsed_ms": 4.910100004053675
+        },
+        {
+          "id": "u06",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-11-summary",
+            "lesson-11-summary",
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-10-safety"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.6838620785305273,
+          "elapsed_ms": 4.766800004290417
+        },
+        {
+          "id": "u07",
+          "category": "unanswerable",
+          "should_answer": false,
+          "expected_document_ids": [],
+          "retrieved_document_ids": [
+            "lesson-01-foundations",
+            "lesson-06-desktop-agent",
+            "lesson-01-foundations",
+            "lesson-11-summary",
+            "lesson-05-finetuning"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_5": 0.0,
+          "refused": true,
+          "citation_coverage": 1.0,
+          "top_score": 0.6956547242249509,
+          "elapsed_ms": 4.71560000005411
+        }
+      ],
+      "id": "bge-hybrid",
+      "label": "BM25 + BGE"
+    }
+  ]
+}

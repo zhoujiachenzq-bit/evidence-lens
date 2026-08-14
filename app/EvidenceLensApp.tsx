@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   answerQuestion,
   buildIndex,
@@ -9,7 +10,8 @@ import {
   type SourceDocument,
 } from "../lib/rag";
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE =
+  process.env.NEXT_PUBLIC_EVIDENCE_API_BASE ?? "http://127.0.0.1:8000";
 
 const starterDocuments: SourceDocument[] = [
   {
@@ -154,7 +156,7 @@ export default function EvidenceLensApp() {
   const [backendHealth, setBackendHealth] = useState<BackendHealth | null>(null);
   const [backendState, setBackendState] = useState<
     "checking" | "connected" | "unavailable"
-  >("checking");
+  >("unavailable");
   const [executionLabel, setExecutionLabel] = useState("等待运行");
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -165,10 +167,7 @@ export default function EvidenceLensApp() {
 
   useEffect(() => {
     const localHost = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
-    if (!localHost) {
-      setBackendState("unavailable");
-      return;
-    }
+    if (!localHost) return;
 
     const controller = new AbortController();
     fetch(`${API_BASE}/health`, { signal: controller.signal })
@@ -295,10 +294,16 @@ export default function EvidenceLensApp() {
             <small>TRACEABLE RAG STUDIO</small>
           </span>
         </a>
-        <div className="status-row" aria-live="polite">
-          <span className={`status-dot ${backendState}`} aria-hidden="true" />
-          {backendLabel}
-          <span className="version-pill">V0.3</span>
+        <div className="topbar-actions">
+          <nav className="top-links" aria-label="主导航">
+            <Link className="active" href="/">检索实验</Link>
+            <Link href="/evaluation">评测报告</Link>
+          </nav>
+          <div className="status-row" aria-live="polite">
+            <span className={`status-dot ${backendState}`} aria-hidden="true" />
+            {backendLabel}
+            <span className="version-pill">V0.4</span>
+          </div>
         </div>
       </header>
 
@@ -333,10 +338,10 @@ export default function EvidenceLensApp() {
         </div>
       </section>
 
-      <section className="release-note" aria-label="v0.3 更新说明">
-        <div className="release-label"><span>NEW</span> V0.3</div>
-        <strong>混合检索、DeepSeek 生成与引用验证，现在共用一条流水线。</strong>
-        <p>{backendState === "connected" ? "材料仅保存在你的本机 SQLite 数据库。" : "公开演示中，材料仅留在当前浏览器。"}</p>
+      <section className="release-note" aria-label="v0.4 更新说明">
+        <div className="release-label"><span>NEW</span> V0.4</div>
+        <strong>44 条分层案例，让检索效果和失败边界都有证据。</strong>
+        <p><Link href="/evaluation">查看 BM25、哈希向量与本地 BGE 的完整评测 →</Link></p>
       </section>
 
       <section className="metric-grid" aria-label="本次分析指标">
@@ -466,9 +471,9 @@ export default function EvidenceLensApp() {
       </section>
 
       <footer>
-        <div><strong>EvidenceLens</strong><span>V0.3 · 2026</span></div>
+        <div><strong>EvidenceLens</strong><span>V0.4 · 2026</span></div>
         <p>先找到证据，再组织答案。</p>
-        <span>Built by Jiachen Zhou</span>
+        <Link href="/evaluation">Evaluation report →</Link>
       </footer>
     </main>
   );

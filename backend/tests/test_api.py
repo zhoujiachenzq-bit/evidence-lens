@@ -26,11 +26,28 @@ def test_health_and_empty_query(tmp_path: Path) -> None:
         )
 
     assert health.status_code == 200
-    assert health.json()["version"] == "0.3.0"
+    assert health.json()["version"] == "0.4.0"
     assert health.json()["retrieval_modes"] == ["lexical", "vector", "hybrid"]
     assert health.json()["documents"] == 0
     assert query.status_code == 200
     assert "选择拒答" in query.json()["answer"]
+
+
+def test_request_ids_metrics_and_log_redaction(tmp_path: Path, caplog) -> None:
+    secret_question = "这个问题正文不应该出现在结构化日志中"
+    with client_for(tmp_path / "test.db") as client:
+        query = client.post(
+            "/v1/query",
+            headers={"X-Request-ID": "portfolio-test-request"},
+            json={"question": secret_question},
+        )
+        metrics = client.get("/v1/metrics")
+
+    assert query.headers["X-Request-ID"] == "portfolio-test-request"
+    assert query.json()["metrics"]["request_id"] == "portfolio-test-request"
+    assert metrics.json()["queries_total"] == 1
+    assert metrics.json()["requests_total"] >= 1
+    assert secret_question not in caplog.text
 
 
 def test_text_document_persists_and_can_be_queried(tmp_path: Path) -> None:

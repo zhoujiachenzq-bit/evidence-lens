@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test:core
+      - run: pnpm test
+
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r backend/requirements.txt
+      - run: python -m pytest
+        working-directory: backend
+      - run: python -m scripts.evaluate --suite baseline --output ../work/ci-evaluation.json
+        working-directory: backend
+      - run: python -m scripts.check_regression --baseline ../reports/v0.4/evaluation.json --candidate ../work/ci-evaluation.json --tolerance 0.02
+        working-directory: backend
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f backend/Dockerfile -t evidence-lens:v0.4 .
+      - run: docker run -d --name evidence-lens -p 8000:8000 evidence-lens:v0.4
+      - run: |
+          for attempt in {1..20}; do
+            curl --fail http://127.0.0.1:8000/health && exit 0
+            sleep 2
+          done
+          docker logs evidence-lens
+          exit 1

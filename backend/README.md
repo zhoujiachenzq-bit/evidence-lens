@@ -1,58 +1,43 @@
-# EvidenceLens API
+# EvidenceLens API v0.4
 
-The v0.3 backend provides persisted documents, configurable hybrid retrieval,
-optional cited generation, and answer verification.
+The API persists traceable document chunks, runs lexical/vector/hybrid
+retrieval, optionally generates cited answers, verifies evidence coverage, and
+emits privacy-safe operational metrics.
 
-## Capabilities
+## Providers
 
-- FastAPI and Pydantic request/response contracts
-- SQLite persistence for document metadata and traceable chunks
-- TXT, Markdown, and text-based PDF parsing
-- BM25 lexical, vector, and weighted hybrid retrieval
-- Offline hashing-vector baseline
-- OpenAI-compatible embedding provider with an in-memory cache
-- Optional OpenAI-compatible cited-answer provider
-- Safe provider fallbacks and explicit low-evidence refusal
-- Citation validity, factual-sentence coverage, and lexical-support checks
-- Duplicate-content idempotency, 5 MB upload limit, and file allowlist
+Set `EVIDENCE_LENS_EMBEDDING_PROVIDER` to:
 
-Only extracted text is persisted. Uploaded file bytes are not retained.
+- `hashing`: deterministic offline baseline; default.
+- `fastembed`: lazy local `BAAI/bge-small-zh-v1.5` CPU inference.
+- `openai`: OpenAI-compatible embedding endpoint.
+
+The v0.3 endpoint variables remain compatible. If the provider selector is
+unset but all OpenAI-compatible variables are present, that endpoint is used;
+otherwise the service selects hashing. Provider failures fall back to lexical
+retrieval and appear in query metrics.
+
+Copy `.env.example` to a local untracked configuration when needed. DeepSeek is
+supported for chat generation only; it does not provide the embedding endpoint
+used by this project.
 
 ## Run
 
-From the repository root:
-
 ```powershell
-python -m venv backend/.venv
-backend/.venv/Scripts/python -m pip install -r backend/requirements.txt
-backend/.venv/Scripts/python -m uvicorn app.main:app --app-dir backend --reload
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-semantic.txt
+.venv/Scripts/python -m uvicorn app.main:app --reload
 ```
 
-The API documentation is available at `http://127.0.0.1:8000/docs`.
-
-The offline baseline needs no model credentials. To enable semantic embeddings
-or LLM generation, use the variables documented in `.env.example`. Embedding
-and chat endpoints can be configured separately; this matters because chat-only
-providers such as DeepSeek do not provide the embedding endpoint used here.
-
-## Query modes
-
-`POST /v1/query` accepts:
-
-- `retrieval_mode`: `lexical`, `vector`, or `hybrid`
-- `answer_mode`: `extractive` or `llm`
-
-If a configured model endpoint fails, retrieval falls back to lexical BM25 and
-generation falls back to the extractive answer builder. The response metrics
-state which path actually ran.
+Open `http://127.0.0.1:8000/docs` for OpenAPI documentation.
 
 ## Test and evaluate
 
 ```powershell
-Set-Location backend
 .venv/Scripts/python -m pytest
-.venv/Scripts/python -m scripts.evaluate
+.venv/Scripts/python -m scripts.evaluate --suite baseline
+.venv/Scripts/python -m scripts.evaluate --suite all --cache-dir .model-cache
 ```
 
-The default database is `backend/data/evidence_lens.db`. Set
-`EVIDENCE_LENS_DB` to override it.
+Only extracted text is stored. Upload bytes are discarded. The allowlist is
+TXT, Markdown, and text-based PDF with a 5 MB limit.

@@ -67,6 +67,11 @@ class QueryMetrics(BaseModel):
     embedding_provider: str | None = None
     answer_mode: str = "extractive"
     citation_coverage: float = 0.0
+    request_id: str | None = None
+    retrieval_ms: float = 0.0
+    generation_ms: float = 0.0
+    verification_ms: float = 0.0
+    fallback_reasons: list[str] = Field(default_factory=list)
 
 
 class QueryResponse(BaseModel):
@@ -83,5 +88,23 @@ class HealthResponse(BaseModel):
     documents: int
     chunks: int
     embedding_provider: str
+    embedding_model: str | None = None
+    embedding_loaded: bool = True
     answer_provider: str | None
     retrieval_modes: list[str]
+
+
+class LatencySummary(BaseModel):
+    p50: float
+    p95: float
+    maximum: float
+
+
+class MetricsSummary(BaseModel):
+    started_at: datetime
+    requests_total: int
+    queries_total: int
+    errors_total: int
+    fallbacks_total: int
+    latency_ms: LatencySummary
+    embedding_provider: str

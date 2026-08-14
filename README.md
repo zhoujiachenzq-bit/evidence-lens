@@ -1,90 +1,79 @@
 # EvidenceLens
 
-EvidenceLens is an evidence-first RAG portfolio project. It compares lexical,
-vector, and hybrid retrieval; produces answers with traceable citations; and
-checks whether factual sentences are covered by valid evidence references.
+EvidenceLens is an evidence-first RAG engineering portfolio. It compares
+lexical, deterministic-vector, and local semantic retrieval on the same
+versioned dataset; produces traceable citations; verifies answer coverage; and
+makes failure cases visible instead of hiding them behind a chat interface.
+
+**Live site:** https://evidence-lens-jiachen.slink-drawing-5azwrj.chatgpt.site/
+**Evaluation dashboard:** https://evidence-lens-jiachen.slink-drawing-5azwrj.chatgpt.site/evaluation
 
 ![EvidenceLens social preview](public/og.png)
 
-## Version history
+## Releases
 
-| Release | Focus | Main evidence |
+| Release | Focus | Engineering evidence |
 | --- | --- | --- |
-| `v0.1.0` | Deterministic browser RAG baseline | Chunking, BM25 retrieval, citations, refusal, Recall@K/MRR |
-| `v0.2.0` | Python service and persistence | FastAPI, Pydantic, SQLite, TXT/Markdown/PDF parsing, API tests |
-| `v0.3.0` | Hybrid RAG and answer verification | Provider-agnostic embeddings, vector/hybrid ranking, optional cited LLM generation, citation coverage checks |
+| `v0.1.0` | Deterministic browser RAG | Chunking, BM25, citations, refusal, Recall@K/MRR |
+| `v0.2.0` | Python service and persistence | FastAPI, Pydantic, SQLite, parsers, API tests |
+| `v0.3.0` | Hybrid RAG and verification | Provider interface, vector/hybrid ranking, cited LLM generation |
+| `v0.4.0` | Evaluation and delivery | Local BGE, 44-case benchmark, observability, Docker, CI, public failure dashboard |
 
-The hosted browser demo stays local-first: pasted text remains in browser memory.
-Its vector mode uses a deterministic hashing baseline so the behavior is
-reproducible and does not pretend to be semantic. The Python API can use a real
-OpenAI-compatible embedding endpoint when configured.
+## v0.4 result
 
-## Why this project
+The committed report was generated from 11 original learning cards and 44
+questions: direct, paraphrased, cross-document, adversarial, and unanswerable.
 
-AI application roles repeatedly ask for Python engineering, document parsing,
-RAG, retrieval evaluation, APIs, testing, deployment, and the ability to explain
-failure boundaries. EvidenceLens turns those requirements into observable,
-tested capabilities instead of presenting course knowledge as production
-experience.
+| Configuration | Recall@3 | MRR@5 | Refusal accuracy | Failures |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 lexical | `0.851` | `0.802` | `1.000` | `8` |
+| Hashing vector | `0.622` | `0.650` | `0.714` | `19` |
+| BM25 + hashing | `0.851` | `0.815` | `0.857` | `9` |
+| BGE semantic vector | `0.797` | `0.839` | `1.000` | `9` |
+| BM25 + BGE | `0.865` | `0.847` | `1.000` | `7` |
 
-## Current vertical slices
+These values describe a small development dataset, not production quality.
+The report deliberately publishes the remaining failures. Hashing vectors are
+a reproducible lexical baseline and are not presented as semantic embeddings.
+Latency is machine-dependent; see [`reports/v0.4/evaluation.md`](reports/v0.4/evaluation.md)
+for the recorded environment and case details.
 
-### Browser demo
+## Architecture
 
-- Local-first Chinese and English tokenization
-- Paragraph and sentence-aware chunking
-- BM25 lexical retrieval
-- Deterministic hashing-vector retrieval
-- Weighted hybrid ranking with visible score components
-- Extractive grounded answers with inline citations
-- Explicit refusal when evidence is weak
-- Citation validity, factual-sentence coverage, and lexical support checks
-- Recall@K and MRR evaluation
-- Paste-your-own-text support without upload or persistence
+```mermaid
+flowchart LR
+  UI[Next / Vinext UI] -->|public mode| Browser[Browser-local RAG]
+  UI -->|localhost only| API[FastAPI API]
+  API --> Parse[TXT / MD / PDF parser]
+  Parse --> DB[(SQLite documents + chunks)]
+  API --> Retrieve{Retrieval strategy}
+  DB --> Retrieve
+  Retrieve --> BM25[BM25]
+  Retrieve --> Hash[Hashing baseline]
+  Retrieve --> BGE[FastEmbed BGE]
+  Retrieve --> OpenAI[OpenAI-compatible embeddings]
+  Retrieve --> Answer[Extractive or cited LLM answer]
+  Answer --> Verify[Citation and coverage verifier]
+  Verify --> UI
+  Eval[44-case evaluator] --> Retrieve
+  Eval --> Report[JSON + Markdown report]
+  Report --> Dashboard[Public evaluation dashboard]
+```
 
-### Python API
+The hosted site never contains a model key. It runs the deterministic browser
+demo and displays a pre-generated evaluation snapshot. The Python API and
+optional DeepSeek generation remain local.
 
-- FastAPI and Pydantic request/response contracts
-- SQLite persistence for document metadata and chunks
-- TXT, Markdown, and text-based PDF parsing
-- `lexical`, `vector`, and `hybrid` retrieval modes
-- Cached, provider-agnostic embedding interface
-- Offline hashing-vector fallback requiring no API key
-- Optional OpenAI-compatible semantic embeddings
-- Optional OpenAI-compatible LLM generation constrained to numbered evidence
-- Automatic fallback to lexical retrieval or extractive answers on provider errors
-- Citation coverage and unsupported-claim heuristics
-- Generated OpenAPI documentation and API integration tests
+## Run locally
 
-## Evaluation baseline
-
-The current five-case synthetic dataset produces:
-
-| Retrieval mode | Browser Recall@3 / MRR | Python Recall@3 / MRR |
-| --- | ---: | ---: |
-| BM25 lexical | `1.000 / 0.900` | `1.000 / 0.900` |
-| Hashing vector | `1.000 / 0.900` | `1.000 / 1.000` |
-| Hybrid | `1.000 / 0.900` | `1.000 / 0.900` |
-
-This is a small development baseline, not a production-quality claim. The
-hashing-vector result measures a deterministic offline implementation, not a
-semantic model. A larger ambiguous and adversarial dataset is still required.
-
-## Run
+Frontend:
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Core browser tests and evaluation:
-
-```bash
-node --test tests/rag.test.ts tests/evaluation.test.ts
-node scripts/evaluate.ts
-```
-
-Run the Python service:
+Python API with the lightweight baseline:
 
 ```powershell
 python -m venv backend/.venv
@@ -92,49 +81,82 @@ backend/.venv/Scripts/python -m pip install -r backend/requirements.txt
 backend/.venv/Scripts/python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
-Open `http://127.0.0.1:8000/docs` for the generated OpenAPI interface. Copy
-`backend/.env.example` to your preferred local environment configuration if you
-want semantic embeddings or LLM generation. Never commit real API keys.
+Enable local Chinese semantic retrieval:
 
-Example query:
-
-```json
-{
-  "question": "为什么答案必须附带引用？",
-  "top_k": 3,
-  "retrieval_mode": "hybrid",
-  "answer_mode": "extractive"
-}
+```powershell
+backend/.venv/Scripts/python -m pip install -r backend/requirements-semantic.txt
+$env:EVIDENCE_LENS_EMBEDDING_PROVIDER="fastembed"
+backend/.venv/Scripts/python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
-## Roadmap
+The first semantic query downloads `BAAI/bge-small-zh-v1.5` to the configured
+model cache. `/health` reports the selected model and whether it has loaded.
 
-### Completed
+## Docker
 
-- v0.1: deterministic retrieval, citations, refusal, and evaluation
-- v0.2: Python API, persistence, parsers, and integration tests
-- v0.3: configurable embeddings, vector/hybrid comparison, optional cited LLM
-  answers, and stricter answer verification
+The default container starts without downloading a model:
 
-### Next: delivery evidence
+```bash
+docker compose up --build
+```
 
-- Add Docker and continuous integration
-- Expand the evaluation set with ambiguous, adversarial, and real-document cases
-- Add structured logs and latency/error summaries
-- Publish an architecture diagram and evaluation report
-- Record a short demo and write an honest engineering retrospective
+For BGE on PowerShell:
+
+```powershell
+$env:EVIDENCE_LENS_EMBEDDING_PROVIDER="fastembed"
+docker compose up --build
+```
+
+SQLite data and model weights use named volumes. The API runs as a non-root
+user and exposes a container health check.
+
+## Evaluate
+
+```powershell
+Set-Location backend
+.venv/Scripts/python -m scripts.evaluate --suite baseline
+.venv/Scripts/python -m scripts.evaluate --suite all --cache-dir .model-cache
+```
+
+Suites:
+
+- `baseline`: BM25, hashing vector, and hashing hybrid; deterministic CI gate.
+- `semantic`: BGE vector and BGE hybrid.
+- `all`: all five configurations and the public report snapshot.
+
+The evaluator records Recall@1/3/5, MRR@5, nDCG@5, refusal accuracy, citation
+coverage, P50/P95 latency, category breakdowns, and every failed case. CI rejects
+deterministic Recall@3 or MRR regressions larger than `0.02`.
+
+## API and observability
+
+- `GET /health`: version, document counts, provider, model, and lazy-load state.
+- `GET /v1/metrics`: process-lifetime request, query, error, fallback, and latency summaries.
+- `POST /v1/documents/text`: persist pasted text and traceable chunks.
+- `POST /v1/documents/upload`: parse TXT, Markdown, and text-based PDF files.
+- `POST /v1/query`: lexical/vector/hybrid retrieval and extractive/LLM answers.
+
+Every response includes `X-Request-ID`. Query metrics expose retrieval,
+generation, and verification timings plus fallback reasons. Structured logs do
+not contain question text, document text, credentials, or model responses.
+
+## Dataset and copyright boundary
+
+The 11 technical cards are original summaries organized around the topic names
+of an Alibaba Cloud ACA learning course. No course PDF, slide image, or copied
+passage is committed. The dataset stores its provenance statement, category
+distribution, version, and SHA-256 hash.
 
 ## Known limitations
 
-- The hosted demo uses hashing vectors rather than a semantic embedding model.
-- Embeddings are cached in memory and are recomputed after a service restart.
-- The current hybrid ranker uses a fixed weighted fusion rather than a learned
-  reranker.
-- The support verifier uses citation coverage and lexical overlap heuristics; it
-  cannot prove factual entailment.
-- PDF support extracts embedded text only; scanned documents require OCR.
-- SQLite is local and single-instance, with no authentication or user isolation.
-- Confidence is a transparent retrieval heuristic, not a calibrated probability.
+- The benchmark is deliberately small and written by the project author.
+- Refusal thresholds were developed on this dataset and require external validation.
+- Hybrid ranking uses fixed weighted fusion rather than learned reranking.
+- BGE is Chinese-first; multilingual performance is not established here.
+- The verifier uses citation validity and lexical support heuristics, not entailment.
+- PDF support extracts embedded text only; scanned pages require OCR.
+- SQLite is local and single-instance, with no authentication or tenant isolation.
+- Process metrics reset when the API restarts.
 
-These boundaries are intentional and documented. Each release adds a measurable
-capability rather than hiding missing engineering behind a chat interface.
+See [`docs/engineering-retrospective-v0.4.md`](docs/engineering-retrospective-v0.4.md)
+for the decisions, failures, and next version boundary.

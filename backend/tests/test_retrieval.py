@@ -13,11 +13,14 @@ from app.retrieval import (
 class StubEmbeddingProvider:
     name = "stub-semantic"
 
-    def embed(self, texts: list[str]) -> list[list[float]]:
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
         return [
             [1.0, 0.0] if "framework" in text or "FastAPI" in text else [0.0, 1.0]
             for text in texts
         ]
+
+    def embed_query(self, text: str) -> list[float]:
+        return [1.0, 0.0] if "framework" in text else [0.0, 1.0]
 
 
 def test_tokenize_supports_english_and_chinese_bigrams() -> None:
@@ -83,6 +86,36 @@ def test_vector_retrieval_can_match_without_shared_query_terms() -> None:
 
     assert results[0].chunk.document_id == "api"
     assert results[0].vector_score == 1
+
+
+def test_provider_failure_falls_back_with_observable_reason() -> None:
+    class FailingProvider:
+        name = "broken-semantic"
+
+        def embed_documents(self, texts: list[str]) -> list[list[float]]:
+            raise RuntimeError("not reached")
+
+        def embed_query(self, text: str) -> list[float]:
+            from app.providers import ProviderError
+
+            raise ProviderError("model unavailable")
+
+    response = answer_question(
+        [
+            StoredChunk(
+                "rag:0",
+                "rag",
+                "RAG",
+                "RAG 系统需要保留引用并检查证据覆盖。",
+            )
+        ],
+        "RAG 为什么需要引用？",
+        retrieval_mode="hybrid",
+        embedding_provider=FailingProvider(),
+    )
+
+    assert response.metrics.retrieval_mode == "lexical-fallback"
+    assert response.metrics.fallback_reasons == ["embedding_provider_error"]
 
 
 def test_verifier_warns_when_a_fact_sentence_has_no_citation() -> None:

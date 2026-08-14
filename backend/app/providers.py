@@ -18,8 +18,11 @@ class ProviderError(RuntimeError):
 class EmbeddingProvider(Protocol):
     name: str
 
-    def embed(self, texts: Sequence[str]) -> list[list[float]]:
-        """Return one numeric vector for every input text."""
+    def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        """Encode passages using the provider's document representation."""
+
+    def embed_query(self, text: str) -> list[float]:
+        """Encode one search query using the provider's query representation."""
 
 
 class CitedAnswerProvider(Protocol):
@@ -53,7 +56,7 @@ class HashingEmbeddingProvider:
     dimensions: int = 384
     name: str = "hashing-vector-v1"
 
-    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+    def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
         vectors: list[list[float]] = []
         for text in texts:
             values = [0.0] * self.dimensions
@@ -80,6 +83,69 @@ class HashingEmbeddingProvider:
             vectors.append(_unit_vector(values))
         return vectors
 
+    def embed_query(self, text: str) -> list[float]:
+        return self.embed_documents([text])[0]
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        """Backward-compatible alias for the v0.3 provider contract."""
+        return self.embed_documents(texts)
+
+
+class FastEmbedEmbeddingProvider:
+    """Lazy CPU semantic embeddings backed by quantized ONNX weights."""
+
+    def __init__(
+        self,
+        model: str = "BAAI/bge-small-zh-v1.5",
+        cache_dir: str | None = None,
+    ) -> None:
+        self.model = model
+        self.cache_dir = cache_dir
+        self.name = f"fastembed:{model}"
+        self._model: object | None = None
+        self._lock = threading.Lock()
+
+    @property
+    def loaded(self) -> bool:
+        return self._model is not None
+
+    def _load(self):
+        if self._model is not None:
+            return self._model
+        with self._lock:
+            if self._model is not None:
+                return self._model
+            try:
+                from fastembed import TextEmbedding
+
+                self._model = TextEmbedding(
+                    model_name=self.model,
+                    cache_dir=self.cache_dir,
+                )
+            except (ImportError, OSError, RuntimeError, ValueError) as error:
+                raise ProviderError(f"FastEmbed model could not load: {error}") from error
+        return self._model
+
+    def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        if not texts:
+            return []
+        try:
+            vectors = self._load().passage_embed(list(texts))
+            return [[float(value) for value in vector] for vector in vectors]
+        except ProviderError:
+            raise
+        except Exception as error:  # provider boundary: normalize runtime failures
+            raise ProviderError(f"FastEmbed passage encoding failed: {error}") from error
+
+    def embed_query(self, text: str) -> list[float]:
+        try:
+            vector = next(iter(self._load().query_embed(text)))
+            return [float(value) for value in vector]
+        except ProviderError:
+            raise
+        except Exception as error:  # provider boundary: normalize runtime failures
+            raise ProviderError(f"FastEmbed query encoding failed: {error}") from error
+
 
 class CachedEmbeddingProvider:
     """Thread-safe in-memory cache around an embedding provider."""
@@ -87,29 +153,52 @@ class CachedEmbeddingProvider:
     def __init__(self, provider: EmbeddingProvider):
         self.provider = provider
         self.name = provider.name
-        self._cache: dict[str, list[float]] = {}
+        self._document_cache: dict[str, list[float]] = {}
+        self._query_cache: dict[str, list[float]] = {}
         self._lock = threading.Lock()
 
-    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+    @property
+    def loaded(self) -> bool:
+        return bool(getattr(self.provider, "loaded", True))
+
+    @property
+    def model(self) -> str | None:
+        return getattr(self.provider, "model", None)
+
+    def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
         keys = [hashlib.sha256(text.encode("utf-8")).hexdigest() for text in texts]
         missing_texts: list[str] = []
         missing_keys: list[str] = []
         with self._lock:
             for key, text in zip(keys, texts, strict=True):
-                if key not in self._cache:
+                if key not in self._document_cache:
                     missing_keys.append(key)
                     missing_texts.append(text)
 
         if missing_texts:
-            generated = self.provider.embed(missing_texts)
+            generated = self.provider.embed_documents(missing_texts)
             if len(generated) != len(missing_texts):
                 raise ProviderError("Embedding provider returned the wrong vector count.")
             with self._lock:
                 for key, vector in zip(missing_keys, generated, strict=True):
-                    self._cache[key] = vector
+                    self._document_cache[key] = vector
 
         with self._lock:
-            return [list(self._cache[key]) for key in keys]
+            return [list(self._document_cache[key]) for key in keys]
+
+    def embed_query(self, text: str) -> list[float]:
+        key = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        with self._lock:
+            cached = self._query_cache.get(key)
+        if cached is not None:
+            return list(cached)
+        vector = self.provider.embed_query(text)
+        with self._lock:
+            self._query_cache[key] = vector
+        return list(vector)
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        return self.embed_documents(texts)
 
 
 @dataclass(frozen=True)
@@ -123,7 +212,7 @@ class OpenAICompatibleEmbeddingProvider:
     def name(self) -> str:
         return f"openai-compatible:{self.model}"
 
-    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+    def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
         if not texts:
             return []
         try:
@@ -145,6 +234,9 @@ class OpenAICompatibleEmbeddingProvider:
         ):
             raise ProviderError("Embedding provider returned an invalid response.")
         return [[float(value) for value in vector] for vector in vectors]
+
+    def embed_query(self, text: str) -> list[float]:
+        return self.embed_documents([text])[0]
 
 
 @dataclass(frozen=True)
@@ -210,7 +302,25 @@ def embedding_provider_from_environment() -> EmbeddingProvider:
         "EVIDENCE_LENS_MODEL_API_KEY"
     )
     model = os.getenv("EVIDENCE_LENS_EMBEDDING_MODEL")
-    if base_url and api_key and model:
+    provider = os.getenv("EVIDENCE_LENS_EMBEDDING_PROVIDER", "").strip().lower()
+
+    if provider in {"fastembed", "bge"}:
+        fastembed_model = os.getenv(
+            "EVIDENCE_LENS_FASTEMBED_MODEL", "BAAI/bge-small-zh-v1.5"
+        )
+        cache_dir = os.getenv("EVIDENCE_LENS_MODEL_CACHE")
+        return CachedEmbeddingProvider(
+            FastEmbedEmbeddingProvider(fastembed_model, cache_dir)
+        )
+
+    if provider in {"openai", "openai-compatible"} and not (
+        base_url and api_key and model
+    ):
+        return CachedEmbeddingProvider(HashingEmbeddingProvider())
+
+    if (provider in {"openai", "openai-compatible"} or not provider) and (
+        base_url and api_key and model
+    ):
         return CachedEmbeddingProvider(
             OpenAICompatibleEmbeddingProvider(base_url, api_key, model)
         )

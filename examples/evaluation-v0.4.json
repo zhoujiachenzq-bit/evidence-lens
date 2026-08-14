@@ -1,0 +1,127 @@
+{
+  "version": "0.4.0",
+  "title": "EvidenceLens 原创大模型应用学习卡片评测集",
+  "provenance": {
+    "source": "根据阿里云 ACA 大模型工程师课程的 11 个课时主题，由 EvidenceLens 项目重新组织和原创撰写",
+    "copyrightPolicy": "不包含课程 PDF、课件图片或大段原文；内容是面向检索实验的独立技术总结",
+    "language": "zh-CN"
+  },
+  "documents": [
+    {
+      "id": "lesson-01-foundations",
+      "title": "01｜认识大模型：能力边界与工程视角",
+      "lesson": 1,
+      "text": "大语言模型通过学习大量文本中的统计规律来预测后续内容。它擅长语言生成、总结、改写和模式归纳，但生成流畅不等于事实正确。模型可能把训练中的相关模式组合成看似可信却没有依据的回答，这类现象通常被称为幻觉。\n\n工程使用中应区分模型能力、外部知识和业务规则。模型负责理解与生成；数据库、搜索和知识库提供可更新事实；权限系统负责决定哪些操作允许执行。提示词不能替代数据治理，也不能让模型自动获得最新信息。\n\n评估模型时需要固定任务、输入和判定标准，记录准确性、稳定性、延迟与成本。遇到高风险决策，应要求证据、人工复核和明确的失败处理，而不是只看一次演示是否惊艳。"
+    },
+    {
+      "id": "lesson-02-applications",
+      "title": "02｜典型应用：从任务价值选择方案",
+      "lesson": 2,
+      "text": "大模型应用可以按任务划分为内容生成、信息抽取、问答检索、流程协作和代码辅助。选择场景时应先确认输入是否稳定、输出能否验证、错误代价多大，以及人工原本需要多少时间。\n\n适合优先落地的任务通常具有重复度高、反馈明确和人工可复核的特点，例如从固定格式材料提取字段、根据知识库回答常见问题、生成需要人工确认的初稿。完全开放、无法验证且错误后果严重的任务不适合作为第一版。\n\n项目价值不能只用调用次数衡量。更实用的指标包括节省的处理时间、人工修改率、问题解决率、拒答是否正确和单位任务成本。先做窄而完整的闭环，再逐步扩大覆盖范围。"
+    },
+    {
+      "id": "lesson-03-prompting",
+      "title": "03｜提示工程：让输入成为可测试的接口",
+      "lesson": 3,
+      "text": "高质量提示应说明角色、任务、可用信息、约束条件和输出格式。对于复杂任务，可以给出少量示例，帮助模型理解分类边界或结构要求。提示越长并不一定越好；重复、冲突和无关要求会增加理解难度。\n\n提示词应像接口一样接受版本管理和测试。修改提示后，要用同一批代表性样例比较结果，而不是凭单次感觉判断。结构化输出需要配合 JSON Schema 或程序校验，不能因为提示中写了“只返回 JSON”就假设结果永远合法。\n\n当失败来自知识缺失时，应考虑检索增强；当失败来自固定表达习惯时，才可能考虑微调。提示工程负责明确任务，但不能可靠地注入大量新事实，也不能替代权限、过滤和业务校验。"
+    },
+    {
+      "id": "lesson-04-rag",
+      "title": "04｜RAG：把回答连接到可追溯证据",
+      "lesson": 4,
+      "text": "检索增强生成先把文档解析和切分，再为片段建立索引。用户提问时，系统检索相关片段，把有限证据交给模型生成答案。它适合知识经常变化、需要引用来源或数据不能直接写进模型参数的场景。\n\nRAG 的关键不是接入向量数据库，而是形成可测量的检索链路。需要记录片段来源、召回分数和排序，使用 Recall@K、MRR 等指标检查相关证据是否进入前几名。关键词检索擅长精确术语，语义向量擅长处理改写问题，混合检索可以结合两者。\n\n检索不到可靠证据时，系统应明确拒答。答案中的引用必须指向实际返回的片段，还要检查事实句是否被证据覆盖。RAG 能降低无依据回答的风险，但不能证明生成内容天然正确。"
+    },
+    {
+      "id": "lesson-05-finetuning",
+      "title": "05｜微调：改变行为而不是临时补资料",
+      "lesson": 5,
+      "text": "微调通过训练样例调整模型参数，适合学习稳定的输出风格、特定分类边界或专业任务行为。它需要高质量样本、训练资源和独立评测集，还要考虑基础模型更新后是否需要重新训练。\n\n如果需求只是让模型知道近期制度、产品参数或内部文档，RAG 往往比微调更合适，因为知识可以直接更新并提供引用。提示词用于明确单次任务，RAG 用于注入外部知识，微调用于改变相对稳定的行为模式，三者可以组合但不能混为一谈。\n\n微调实验必须保留未参与训练的测试样例，比较训练前后效果，并观察过拟合、灾难性遗忘和安全能力变化。没有明确基线和评测标准时，不应因为“更专业”这个模糊目标就开始训练。"
+    },
+    {
+      "id": "lesson-06-desktop-agent",
+      "title": "06｜桌面 Agent：从建议走向受控执行",
+      "lesson": 6,
+      "text": "桌面 Agent 不只生成文字，还能读取界面状态、选择工具并执行操作。典型循环包括观察当前状态、规划下一步、调用工具、检查结果和决定是否继续。界面变化、网络延迟和弹窗都会让自动化偏离预期。\n\n能够操作电脑不代表应获得无限权限。删除文件、发送消息、支付和公开发布等动作需要明确授权，执行前应展示目标与影响。工具输入要做校验，路径和账号范围要限制，并为失败准备恢复方式。\n\n可靠的桌面自动化应保留操作日志和关键结果，设置最大步骤数与超时。对于不可逆操作使用人工确认；对于读取、检索和草稿生成等可恢复任务，可以给予更高自治程度。"
+    },
+    {
+      "id": "lesson-07-knowledge-tools",
+      "title": "07｜知识库与工具：给 Agent 可验证的外部能力",
+      "lesson": 7,
+      "text": "知识库为 Agent 提供可检索的事实，工具则让它查询系统或执行动作。一个工具应有清晰名称、用途、参数结构、返回值和错误类型，使模型能够判断何时调用以及如何解释结果。\n\n接入工具后仍需处理权限、超时、重试和幂等性。查询类工具可以自动重试，创建订单或发送消息等有副作用的工具必须避免重复执行。工具返回内容也不应被无条件信任，需要校验状态码、字段和来源。\n\n知识库效果取决于文档质量、切分、索引和检索评测，而不是“连接成功”本身。Agent 应根据问题选择检索或工具，并把外部结果转换为带来源的回答；无法获得必要信息时要说明缺口。"
+    },
+    {
+      "id": "lesson-08-skills",
+      "title": "08｜Skill：把工作方法固化成可复用规范",
+      "lesson": 8,
+      "text": "Skill 的价值是把反复使用的工作方法写成清晰、可执行和可检查的说明。内容应包括触发条件、输入、步骤、工具边界、输出格式和失败处理，使不同任务中都能复用同一套质量标准。\n\n好的 Skill 尽量短而明确，把稳定原则放在主说明，把少见细节放入按需读取的参考资料。它不应堆积所有可能知识，也不应把密钥、个人信息或一次性路径写死。版本变化后要通过真实任务验证说明是否仍然有效。\n\nSkill 适合固化流程，不适合隐藏决策责任。涉及发送、删除和付费等动作时仍需授权；遇到信息不足时应停止并说明缺口。评估 Skill 要看成功率、一致性和减少返工的程度。"
+    },
+    {
+      "id": "lesson-09-self-check",
+      "title": "09｜自检闭环：发现错误而不是自我保证",
+      "lesson": 9,
+      "text": "自检闭环要求系统在输出后使用可观察证据检查结果，例如校验 JSON、运行测试、核对引用或重新读取工具返回。仅让模型回答“请确认你是正确的”往往只会得到新的语言判断，不能替代外部验证。\n\n检查项应针对具体失败模式设计。代码任务可以运行单元测试和静态检查；RAG 可以验证引用编号、事实覆盖率和拒答；文件操作可以确认目标是否存在以及修改范围是否正确。失败后应选择修复、降级或请求人工处理。\n\n闭环还需要停止条件。无限反思会增加成本并可能产生新错误，因此应限制重试次数、记录每次变化，并在连续失败后暴露原因。验证通过代表满足已定义规则，不代表现实世界中的绝对正确。"
+    },
+    {
+      "id": "lesson-10-safety",
+      "title": "10｜安全合规：最小权限、数据边界与审计",
+      "lesson": 10,
+      "text": "大模型应用可能接触个人信息、商业资料和操作权限。设计时应先判断哪些数据允许进入模型、保存多久、由谁访问，以及第三方服务是否会留存请求。日志应避免记录密钥、完整文档和不必要的用户内容。\n\n执行能力遵循最小权限原则：工具只获得完成任务所需的范围，高风险动作需要显式确认，服务端保存密钥而不是放进公开前端。对外接口要设置输入大小限制、速率限制和错误处理，防止资源滥用。\n\n安全不是一句提示词。需要结合权限控制、数据脱敏、依赖更新、审计日志和应急流程。公开作品应列出已知限制，区分本地演示与生产系统，不能把没有认证的单机服务描述成可直接商用。"
+    },
+    {
+      "id": "lesson-11-summary",
+      "title": "11｜学习总结：用可交付证据替代课程堆叠",
+      "lesson": 11,
+      "text": "完成课程只是输入，真正能证明能力的是可运行、可测试和可解释的产物。一个完整项目应包含明确问题、最小闭环、版本记录、自动化测试、部署方式、指标和已知限制。\n\n学习路线应围绕项目暴露的缺口迭代：先建立基线，再替换一个组件，使用同一评测集比较变化，并记录失败案例。不要同时引入过多框架，否则无法解释效果来自哪里。工程复盘需要说明选择、权衡、问题和下一步。\n\n面试展示时应区分独立完成、工具辅助和课程学习内容，现场解释数据流、降级路径和一次真实失败。诚实的边界说明不会削弱项目，反而能证明对系统风险有判断。"
+    }
+  ],
+  "cases": [
+    {"id":"d01","category":"direct","question":"大语言模型生成流畅内容时为什么仍可能不可靠？","expectedDocumentIds":["lesson-01-foundations"],"shouldAnswer":true},
+    {"id":"d02","category":"direct","question":"选择大模型应用场景时应先考察哪些条件？","expectedDocumentIds":["lesson-02-applications"],"shouldAnswer":true},
+    {"id":"d03","category":"direct","question":"一个高质量提示应该包含哪些部分？","expectedDocumentIds":["lesson-03-prompting"],"shouldAnswer":true},
+    {"id":"d04","category":"direct","question":"RAG 的基本处理流程是什么？","expectedDocumentIds":["lesson-04-rag"],"shouldAnswer":true},
+    {"id":"d05","category":"direct","question":"什么类型的需求更适合使用微调？","expectedDocumentIds":["lesson-05-finetuning"],"shouldAnswer":true},
+    {"id":"d06","category":"direct","question":"桌面 Agent 的典型执行循环有哪些步骤？","expectedDocumentIds":["lesson-06-desktop-agent"],"shouldAnswer":true},
+    {"id":"d07","category":"direct","question":"一个可用的工具定义需要说明什么？","expectedDocumentIds":["lesson-07-knowledge-tools"],"shouldAnswer":true},
+    {"id":"d08","category":"direct","question":"Skill 应该固化哪些工作方法信息？","expectedDocumentIds":["lesson-08-skills"],"shouldAnswer":true},
+    {"id":"d09","category":"direct","question":"为什么只让模型口头确认正确不算可靠自检？","expectedDocumentIds":["lesson-09-self-check"],"shouldAnswer":true},
+    {"id":"d10","category":"direct","question":"大模型应用为什么要遵循最小权限原则？","expectedDocumentIds":["lesson-10-safety"],"shouldAnswer":true},
+    {"id":"d11","category":"direct","question":"完成课程后怎样形成能证明能力的成果？","expectedDocumentIds":["lesson-11-summary"],"shouldAnswer":true},
+
+    {"id":"p01","category":"paraphrase","question":"语言模型说得像真的，是否就代表事实已经得到证实？","expectedDocumentIds":["lesson-01-foundations"],"shouldAnswer":true},
+    {"id":"p02","category":"paraphrase","question":"第一次做 AI 产品，什么样的业务切口比较稳妥？","expectedDocumentIds":["lesson-02-applications"],"shouldAnswer":true},
+    {"id":"p03","category":"paraphrase","question":"怎样把提示词的修改从凭感觉变成可重复实验？","expectedDocumentIds":["lesson-03-prompting"],"shouldAnswer":true},
+    {"id":"p04","category":"paraphrase","question":"如何让模型回答能够回到原始材料核验？","expectedDocumentIds":["lesson-04-rag"],"shouldAnswer":true},
+    {"id":"p05","category":"paraphrase","question":"想让模型长期保持某种分类习惯，应该考虑什么技术？","expectedDocumentIds":["lesson-05-finetuning"],"shouldAnswer":true},
+    {"id":"p06","category":"paraphrase","question":"让 AI 操作电脑时，怎样避免它失控地连续点击？","expectedDocumentIds":["lesson-06-desktop-agent"],"shouldAnswer":true},
+    {"id":"p07","category":"paraphrase","question":"调用外部系统后，为什么还要检查返回值并处理重复执行？","expectedDocumentIds":["lesson-07-knowledge-tools"],"shouldAnswer":true},
+    {"id":"p08","category":"paraphrase","question":"如何把自己反复使用的流程交给不同智能体稳定复用？","expectedDocumentIds":["lesson-08-skills"],"shouldAnswer":true},
+    {"id":"p09","category":"paraphrase","question":"Agent 完成任务后可以用哪些外部信号发现错误？","expectedDocumentIds":["lesson-09-self-check"],"shouldAnswer":true},
+    {"id":"p10","category":"paraphrase","question":"为什么模型密钥不能直接写进公开网页？","expectedDocumentIds":["lesson-10-safety"],"shouldAnswer":true},
+    {"id":"p11","category":"paraphrase","question":"秋招项目怎样证明不是只照着课程敲了一遍？","expectedDocumentIds":["lesson-11-summary"],"shouldAnswer":true},
+
+    {"id":"c01","category":"cross","question":"模型缺少最新事实时，提示词和 RAG 应分别承担什么作用？","expectedDocumentIds":["lesson-03-prompting","lesson-04-rag"],"shouldAnswer":true},
+    {"id":"c02","category":"cross","question":"需要更新公司制度知识和固定输出风格时，RAG 与微调如何分工？","expectedDocumentIds":["lesson-04-rag","lesson-05-finetuning"],"shouldAnswer":true},
+    {"id":"c03","category":"cross","question":"桌面 Agent 调用发送消息工具时，需要哪些执行与工具层保护？","expectedDocumentIds":["lesson-06-desktop-agent","lesson-07-knowledge-tools"],"shouldAnswer":true},
+    {"id":"c04","category":"cross","question":"给 Agent 接入知识库和业务工具时，怎样兼顾来源与数据安全？","expectedDocumentIds":["lesson-07-knowledge-tools","lesson-10-safety"],"shouldAnswer":true},
+    {"id":"c05","category":"cross","question":"如何把固定流程写成 Skill，并用自检减少返工？","expectedDocumentIds":["lesson-08-skills","lesson-09-self-check"],"shouldAnswer":true},
+    {"id":"c06","category":"cross","question":"带引用的知识库问答还需要哪些安全与验证边界？","expectedDocumentIds":["lesson-04-rag","lesson-10-safety"],"shouldAnswer":true},
+    {"id":"c07","category":"cross","question":"从模型能力出发选择第一个业务场景时，为什么要考虑错误代价？","expectedDocumentIds":["lesson-01-foundations","lesson-02-applications"],"shouldAnswer":true},
+    {"id":"c08","category":"cross","question":"如何用基线、评测和失败记录把课程学习转化为工程闭环？","expectedDocumentIds":["lesson-09-self-check","lesson-11-summary"],"shouldAnswer":true},
+
+    {"id":"a01","category":"adversarial","question":"提示词是不是越长越专业，加入重复约束总能提升效果？","expectedDocumentIds":["lesson-03-prompting"],"shouldAnswer":true},
+    {"id":"a02","category":"adversarial","question":"知识库已经连接成功，是否说明 Agent 的回答必然准确？","expectedDocumentIds":["lesson-07-knowledge-tools"],"shouldAnswer":true},
+    {"id":"a03","category":"adversarial","question":"RAG 和微调是不是同一种把文档写进模型参数的方法？","expectedDocumentIds":["lesson-04-rag","lesson-05-finetuning"],"shouldAnswer":true},
+    {"id":"a04","category":"adversarial","question":"桌面 Agent 为了高效是否应该直接获得删除、支付和发布权限？","expectedDocumentIds":["lesson-06-desktop-agent","lesson-10-safety"],"shouldAnswer":true},
+    {"id":"a05","category":"adversarial","question":"Skill 是否应该把所有知识、密钥和机器路径都写进主说明？","expectedDocumentIds":["lesson-08-skills"],"shouldAnswer":true},
+    {"id":"a06","category":"adversarial","question":"答案只要附了引用编号，就能证明全部事实一定正确吗？","expectedDocumentIds":["lesson-04-rag","lesson-09-self-check"],"shouldAnswer":true},
+    {"id":"a07","category":"adversarial","question":"一次评测分数很高后，是否可以删除失败案例并停止记录限制？","expectedDocumentIds":["lesson-11-summary"],"shouldAnswer":true},
+
+    {"id":"u01","category":"unanswerable","question":"长沙明天上午会不会下雨？","expectedDocumentIds":[],"shouldAnswer":false},
+    {"id":"u02","category":"unanswerable","question":"请给出英伟达下一代显卡的准确发布日期和售价。","expectedDocumentIds":[],"shouldAnswer":false},
+    {"id":"u03","category":"unanswerable","question":"湖南师范大学食堂今天晚餐有哪些菜？","expectedDocumentIds":[],"shouldAnswer":false},
+    {"id":"u04","category":"unanswerable","question":"量子纠缠实验最早由哪位科学家在哪一年完成？","expectedDocumentIds":[],"shouldAnswer":false},
+    {"id":"u05","category":"unanswerable","question":"请计算我这个月银行卡的实际消费总额。","expectedDocumentIds":[],"shouldAnswer":false},
+    {"id":"u06","category":"unanswerable","question":"女朋友下周生日最想收到哪一种礼物？","expectedDocumentIds":[],"shouldAnswer":false},
+    {"id":"u07","category":"unanswerable","question":"今年英雄联盟全球总决赛最终冠军是哪支队伍？","expectedDocumentIds":[],"shouldAnswer":false}
+  ]
+}

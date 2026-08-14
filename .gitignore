@@ -1,12 +1,15 @@
 node_modules/
 dist/
 .next/
+.wrangler/
+next-env.d.ts
 work/
 .pnpm-store/
 backend/.venv/
 backend/data/
 backend/**/__pycache__/
 backend/.pytest_cache/
+backend/.model-cache/
 .env
 .env.*
 !.env.example

@@ -1,0 +1,15 @@
+.git
+.github
+.next
+.wrangler
+dist
+node_modules
+work
+backend/.venv
+backend/.model-cache
+backend/data
+backend/**/__pycache__
+backend/.pytest_cache
+.env
+.env.*
+reports
