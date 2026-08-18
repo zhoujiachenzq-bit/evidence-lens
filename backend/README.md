@@ -1,4 +1,4 @@
-# EvidenceLens API v0.4
+# EvidenceLens API v0.5 development
 
 The API persists traceable document chunks, runs lexical/vector/hybrid
 retrieval, optionally generates cited answers, verifies evidence coverage, and
@@ -38,6 +38,13 @@ Open `http://127.0.0.1:8000/docs` for OpenAPI documentation.
 .venv/Scripts/python -m scripts.evaluate --suite baseline
 .venv/Scripts/python -m scripts.evaluate --suite all --cache-dir .model-cache
 ```
+
+The evaluator accepts both the original inline-label development dataset and a
+v0.5 external holdout. External questions must declare an
+`external-holdout`/`independent`/`separate` policy and pass labels with
+`--labels`. Keep that label file under the repository's ignored `work/`
+directory, and keep it unavailable while tuning retrieval. File separation
+reduces accidental leakage; it does not prove the reviewer is independent.
 
 Only extracted text is stored. Upload bytes are discarded. The allowlist is
 TXT, Markdown, and text-based PDF with a 5 MB limit.
