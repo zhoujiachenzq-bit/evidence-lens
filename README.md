@@ -18,6 +18,22 @@ makes failure cases visible instead of hiding them behind a chat interface.
 | `v0.2.0` | Python service and persistence | FastAPI, Pydantic, SQLite, parsers, API tests |
 | `v0.3.0` | Hybrid RAG and verification | Provider interface, vector/hybrid ranking, cited LLM generation |
 | `v0.4.0` | Evaluation and delivery | Local BGE, 44-case benchmark, observability, Docker, CI, public failure dashboard |
+| `v0.5` (development) | Benchmark integrity | External holdout contract, separated labels, provenance checks |
+
+## v0.5 development boundary
+
+The first v0.5 change does not tune retrieval. It makes external evaluation
+possible without pretending that an AI-authored or project-authored set is
+independent. Development datasets keep labels inline. An external holdout must:
+
+- declare independent authorship, source, and license;
+- keep expected documents and answerability labels in a separate untracked file;
+- match every public question ID exactly; and
+- record hashes for both the public dataset and private labels in the report.
+
+No external score is claimed until an independently authored set actually
+exists. See [`docs/v0.5-pr-review-lab.md`](docs/v0.5-pr-review-lab.md) for the
+review, testing, and interview-explanation exercise.
 
 ## v0.4 result
 
@@ -116,6 +132,16 @@ user and exposes a container health check.
 Set-Location backend
 .venv/Scripts/python -m scripts.evaluate --suite baseline
 .venv/Scripts/python -m scripts.evaluate --suite all --cache-dir .model-cache
+```
+
+For an independently authored holdout whose labels live under ignored `work/`:
+
+```powershell
+.venv/Scripts/python -m scripts.evaluate `
+  --suite baseline `
+  --dataset ../examples/external-holdout.json `
+  --labels ../work/external-holdout.labels.json `
+  --output ../work/external-report.json
 ```
 
 Suites:

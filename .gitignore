@@ -4,6 +4,7 @@ dist/
 .wrangler/
 next-env.d.ts
 work/
+*.labels.json
 .pnpm-store/
 backend/.venv/
 backend/data/

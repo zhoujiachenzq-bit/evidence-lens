@@ -1,98 +1,28 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import platform
-import sys
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from app.evaluation import EvaluationCase, EvaluationReport, evaluate_retrieval
+from app.evaluation_dataset import load_dataset
 from app.providers import (
     CachedEmbeddingProvider,
     FastEmbedEmbeddingProvider,
     HashingEmbeddingProvider,
 )
-from app.retrieval import StoredChunk, chunk_text
+from app.retrieval import StoredChunk
 
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = BACKEND_ROOT.parent
 DEFAULT_DATASET = PROJECT_ROOT / "examples" / "evaluation-v0.4.json"
-DEFAULT_OUTPUT = PROJECT_ROOT / "reports" / "v0.4" / "evaluation.json"
-
-
-def load_dataset(path: Path) -> tuple[dict[str, Any], list[StoredChunk], list[EvaluationCase]]:
-    raw = path.read_bytes()
-    dataset = json.loads(raw.decode("utf-8"))
-    documents = dataset.get("documents", [])
-    cases_payload = dataset.get("cases", [])
-    document_ids = [document["id"] for document in documents]
-    case_ids = [case["id"] for case in cases_payload]
-
-    if len(documents) != 11 or len(cases_payload) != 44:
-        raise ValueError("v0.4 dataset must contain exactly 11 documents and 44 cases.")
-    if len(set(document_ids)) != len(document_ids):
-        raise ValueError("Dataset document IDs must be unique.")
-    if len(set(case_ids)) != len(case_ids):
-        raise ValueError("Dataset case IDs must be unique.")
-
-    categories = {case["category"] for case in cases_payload}
-    expected_categories = {
-        "direct",
-        "paraphrase",
-        "cross",
-        "adversarial",
-        "unanswerable",
-    }
-    if categories != expected_categories:
-        raise ValueError("Dataset categories are incomplete.")
-
-    known_documents = set(document_ids)
-    for case in cases_payload:
-        expected = set(case["expectedDocumentIds"])
-        if not expected.issubset(known_documents):
-            raise ValueError(f"Case {case['id']} references an unknown document.")
-        if bool(expected) != bool(case["shouldAnswer"]):
-            raise ValueError(f"Case {case['id']} has an invalid answerability label.")
-
-    chunks = [
-        StoredChunk(
-            id=f"{document['id']}:{index}",
-            document_id=document["id"],
-            title=document["title"],
-            text=text,
-        )
-        for document in documents
-        for index, text in enumerate(chunk_text(document["text"]))
-    ]
-    cases = [
-        EvaluationCase(
-            id=case["id"],
-            question=case["question"],
-            expected_document_ids=tuple(case["expectedDocumentIds"]),
-            category=case["category"],
-            should_answer=case["shouldAnswer"],
-        )
-        for case in cases_payload
-    ]
-    metadata = {
-        "version": dataset["version"],
-        "title": dataset["title"],
-        "documents": len(documents),
-        "chunks": len(chunks),
-        "cases": len(cases),
-        "sha256": hashlib.sha256(raw).hexdigest(),
-        "categories": {
-            category: sum(1 for case in cases if case.category == category)
-            for category in sorted(categories)
-        },
-        "provenance": dataset["provenance"],
-    }
-    return metadata, chunks, cases
+DEFAULT_OUTPUT = PROJECT_ROOT / "work" / "evaluation-v0.5-dev.json"
+EVALUATOR_RELEASE = "0.5.0-dev.1"
 
 
 def serialize_run(identifier: str, label: str, report: EvaluationReport) -> dict[str, Any]:
@@ -174,11 +104,16 @@ def run_suite(
 
 
 def markdown_report(report: dict[str, Any]) -> str:
+    dataset_policy = report["dataset"]["evaluationPolicy"]
     lines = [
-        "# EvidenceLens v0.4 Evaluation Report",
+        f"# EvidenceLens {report['release']} Evaluation Report",
         "",
-        f"Generated: `{report['generatedAt']}`  ",
-        f"Dataset: `{report['dataset']['version']}` / `{report['dataset']['sha256'][:12]}`  ",
+        f"Generated: `{report['generatedAt']}`",
+        "",
+        f"Dataset: `{report['dataset']['version']}` / `{report['dataset']['sha256'][:12]}`",
+        "",
+        f"Policy: `{dataset_policy['kind']}` / labels `{dataset_policy['labelMode']}`",
+        "",
         f"Cases: `{report['dataset']['cases']}` across `{report['dataset']['documents']}` documents",
         "",
         "## Retrieval comparison",
@@ -242,6 +177,12 @@ def main() -> None:
         default="baseline",
     )
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    parser.add_argument(
+        "--labels",
+        type=Path,
+        default=None,
+        help="Separate private labels file required by external-holdout datasets.",
+    )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument(
         "--model",
@@ -250,7 +191,7 @@ def main() -> None:
     parser.add_argument("--cache-dir", default=None)
     args = parser.parse_args()
 
-    metadata, chunks, cases = load_dataset(args.dataset)
+    metadata, chunks, cases = load_dataset(args.dataset, args.labels)
     runs = run_suite(
         args.suite,
         chunks,
@@ -259,8 +200,8 @@ def main() -> None:
         cache_dir=args.cache_dir,
     )
     report = {
-        "schemaVersion": 1,
-        "release": "0.4.0",
+        "schemaVersion": 2,
+        "release": EVALUATOR_RELEASE,
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "suite": args.suite,
         "environment": {
@@ -280,7 +221,7 @@ def main() -> None:
     markdown_path = args.output.with_suffix(".md")
     markdown_path.write_text(markdown_report(report), encoding="utf-8")
 
-    print("EvidenceLens v0.4 evaluation")
+    print(f"EvidenceLens {EVALUATOR_RELEASE} evaluation")
     print(f"dataset={metadata['sha256'][:12]} suite={args.suite} cases={len(cases)}")
     for run in runs:
         print(
